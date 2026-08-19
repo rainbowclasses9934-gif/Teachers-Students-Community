@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>मॉडर्न छात्र चर्चा पोर्टल</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --primary-color: rgba(37, 99, 235, 0.8);
+            --primary-hover: rgba(29, 78, 216, 0.9);
+            --border-color: rgba(255, 255, 255, 0.4);
+            --radius-md: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Glassmorphism Background Gradient */
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: var(--text-main);
+            padding: 20px;
+            min-height: 100vh;
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        /* --- Top Fixed Dock --- */
+        .top-dock {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 99999;
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+        }
+
+        .dock-logo {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-dock-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-pin-input {
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            outline: none;
+            font-size: 11px;
+            width: 110px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .admin-pin-input:focus {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(37, 99, 235, 0.5);
+        }
+
+        .delete-all-clear-btn {
+            width: 0;
+            padding: 5px 0;
+            opacity: 0;
+            background: rgba(220, 38, 38, 0.85);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-all-clear-btn:hover {
+            background: rgba(185, 28, 28, 1);
+        }
+
+        .delete-all-clear-btn.show {
+            width: 65px;
+            padding: 5px 12px;
+            opacity: 1;
+        }
+
+        .portal-container {
+            max-width: 800px;
+            margin: 70px auto 40px auto;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .header-section {
+            margin-bottom: 25px;
+        }
+
+        .header-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #111827;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .user-setup {
+            margin-bottom: 25px;
+        }
+
+        .user-setup input[type="text"] {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+            max-width: 300px;
+            transition: border-color 0.3s;
+        }
+
+        .user-setup input[type="text"]:focus {
+            border-color: rgba(37, 99, 235, 0.8);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .comment-input-area {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.8);
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .input-wrapper {
+            flex-grow: 1;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            resize: vertical;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        textarea:focus {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            margin-top: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            float: right;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            clear: both;
+        }
+
+        .comment-box {
+            display: flex;
+            gap: 15px;
+        }
+
+        .comment-content {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            flex-grow: 1;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .admin-comment {
+            background: rgba(254, 242, 242, 0.55) !important; 
+            border: 1px solid rgba(252, 165, 165, 0.5);
+        }
+
+        .admin-avatar {
+            background: rgba(239, 68, 68, 0.8) !important; 
+            color: white !important;
+            border: none;
+        }
+
+        .admin-badge {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+            font-weight: bold;
+            display: inline-block;
+            vertical-align: middle;
+            backdrop-filter: blur(2px);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .comment-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .comment-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .action-btn:hover {
+            color: #2563eb;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            display: none;
+        }
+
+        .delete-btn:hover {
+            color: #b91c1c;
+        }
+
+        .replies-container {
+            margin-top: 15px;
+            margin-left: 10px;
+            border-left: 2px solid rgba(37, 99, 235, 0.2);
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .reply-input-wrapper {
+            display: none;
+            margin-top: 15px;
+        }
+        
+        .reply-input-wrapper.active {
+            display: block;
+        }
+
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 999999; 
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .modal-message {
+            font-size: 15px;
+            color: #4b5563;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            padding: 10px 25px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+
+        .btn-cancel {
+            background: rgba(229, 231, 235, 0.7);
+            color: #374151;
+        }
+        .btn-cancel:hover { background: rgba(209, 213, 219, 0.9); }
+
+        .btn-ok {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+        .btn-ok:hover { background: var(--primary-hover); }
+        .btn-ok-danger {
+            background: rgba(220, 38, 38, 0.9);
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+        }
+        .btn-ok-danger:hover { background: rgba(185, 28, 28, 1); }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-dock">
+        <div class="dock-logo">RAINBOW CLASSES</div>
+        <div class="admin-dock-controls">
+            <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="ADMIN PIN 🔐">
+            <div id="deleteAllDockBtn" class="delete-all-clear-btn">Clear</div>
+        </div>
+    </div>
+
+    <div class="portal-container">
+        
+        <div class="header-section">
+            <h1 class="header-title">Teacher & Students Community 👨‍👩‍👧‍👦</h1>
+            <p class="header-subtitle">अपने सवाल पूछें और अन्य छात्रों या शिक्षक से चर्चा करें।</p>
+        </div>
+
+        <div class="user-setup">
+            <input type="text" id="userNameInput" placeholder="अपना User ID दर्ज करें 🔐">
+        </div>
+
+        <div class="comment-input-area">
+            <div class="avatar" id="mainAvatar">S</div> 
+            <div class="input-wrapper">
+                <textarea id="mainCommentInput" placeholder="अपना सवाल या विचार यहाँ लिखें..."></textarea>
+                <button class="submit-btn" id="postMainBtn">Send 📨</button>
+            </div>
+        </div>
+
+        <div class="comments-list" id="commentsList">
+            <p style="text-align: center; color: var(--text-muted);">Loading Comments ⏳...</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <h3 class="modal-title" id="modalTitle">संदेश</h3>
+            <p class="modal-message" id="modalMessage">यहाँ टेक्स्ट होगा</p>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" id="modalCancelBtn">Cancel</button>
+                <button class="modal-btn btn-ok" id="modalOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCpbl_PZ6veAe1Wvg1vJCYzBM3sqaH-Pss",
+            authDomain: "students-community-4c135.firebaseapp.com",
+            projectId: "students-community-4c135",
+            storageBucket: "students-community-4c135.firebasestorage.app",
+            messagingSenderId: "236504122314",
+            appId: "1:236504122314:web:8e3b7055a89c80facc0533",
+            measurementId: "G-GJ9T111X0G"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ==========================================
+        // 🔒 USER ID TO NAME MAPPING (छात्रों की आईडी और नाम)
+        // ==========================================
+        const studentData = {
+            "cm2007": "Chandramani",
+            "omi2009": "Munna Kumar",
+            "pk2010": "Priyanshu kumar",
+            "234051190003": "PRIYE RANJAN KUMAR",
+            "skroy": "Santosh sir",
+            "nc2009": "Nisha kumari",
+            "1234": "Anshu",
+            "prity.rc2010.classes": "Prity kumari",
+            "29/05/2009": "Simple kumari",
+            "lebeta": "Satyam",
+            "nroy99991": "Nisha Roy",
+            "2026-27": "Niharika Bharti",
+            "amanraosahab": "Aman Kumar",
+            "9561": "komal kumari",
+            "j245": "Jaya kumari",
+            "sharmapritee8210": "Pritee sharma",
+            "3763": "Sachin kumar",
+            "ut8406": "Utkarsh Raj yadav",
+            "juli123": "Priyanshu kumari",
+            "@neharoy12345": "@neha roy",
+            "1234tanya": "Tanya",
+            "khushbu1234": "Khushbu kumari",
+            "22/08/....": "Laxman",
+            "2009": "Anjali.kumari",
+            "123456": "Nishant / Sadhna / Chandni", 
+            "yadav123": "Bablu",
+            "ahiran302": "Ritesh",
+            "sak1234": "Sakshi Kumari",
+            "8210": "Nikku Roy",
+            "848506": "Saloni",
+            "lakshmi@10": "Lakshmi kumari",
+            "rcprince": "PRINCE KUMAR",
+            "ankushkumar": "Ankush raj",
+            "4-2-2009": "Nutan kumari",
+            "pujak92": "Puja gupta",
+            "sk8485": "Sushant yadav",
+            "62060": "Sapna kumari",
+            "anjali": "Pushpanjali"
+        };
+
+        function normalizeID(id) {
+            return id.toLowerCase().replace(/\s+/g, '');
+        }
+
+        const commentsListEl = document.getElementById('commentsList');
+        const postMainBtn = document.getElementById('postMainBtn');
+        const mainInput = document.getElementById('mainCommentInput');
+        const nameInput = document.getElementById('userNameInput');
+        const mainAvatar = document.getElementById('mainAvatar');
+        
+        const adminPinInput = document.getElementById('adminPinInput');
+        const deleteAllDockBtn = document.getElementById('deleteAllDockBtn');
+        
+        let isAdminLoggedIn = false;
+
+        const modal = document.getElementById('customModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalCancelBtn = document.getElementById('modalCancelBtn');
+        const modalOkBtn = document.getElementById('modalOkBtn');
+        let modalConfirmCallback = null;
+
+        function showModal(title, message, type, onConfirm = null) {
+            modalTitle.innerText = title;
+            modalMessage.innerText = message;
+            
+            if (type === 'alert') {
+                modalCancelBtn.style.display = 'none';
+                modalOkBtn.className = 'modal-btn btn-ok';
+                modalOkBtn.innerText = 'OK';
+            } else if (type === 'danger-confirm') {
+                modalCancelBtn.style.display = 'inline-block';
+                modalOkBtn.className = 'modal-btn btn-ok-danger';
+                modalOkBtn.innerText = 'Delete';
+            }
+
+            modal.classList.add('show');
+            modalConfirmCallback = onConfirm;
+        }
+
+        modalCancelBtn.onclick = () => modal.classList.remove('show');
+        modalOkBtn.onclick = () => {
+            modal.classList.remove('show');
+            if(modalConfirmCallback) modalConfirmCallback();
+        };
+
+        // Avatar Update - ID टाइप करते ही असली नाम का पहला अक्षर दिखेगा
+        nameInput.addEventListener('input', () => {
+            const rawId = nameInput.value.trim();
+            const normalized = normalizeID(rawId);
+            
+            if (studentData[normalized]) {
+                mainAvatar.innerText = studentData[normalized].charAt(0).toUpperCase();
+            } else {
+                mainAvatar.innerText = rawId ? rawId.charAt(0).toUpperCase() : 'S';
+            }
+        });
+
+        // Admin PIN Verification
+        adminPinInput.addEventListener('input', () => {
+            if (adminPinInput.value.trim().toLowerCase() === 'xyz') {
+                isAdminLoggedIn = true;
+                deleteAllDockBtn.classList.add('show');
+                document.querySelectorAll('.admin-delete-btn').forEach(btn => btn.style.display = 'inline-block');
+            } else {
+                isAdminLoggedIn = false;
+                deleteAllDockBtn.classList.remove('show');
+                document.querySelectorAll('.admin-delete-btn').forEach(btn => btn.style.display = 'none');
+            }
+        });
+
+        // Delete All
+        deleteAllDockBtn.addEventListener('click', () => {
+            showModal("चेतावनी!", "क्या आप वाकई सभी मैसेज हमेशा के लिए हटाना चाहते हैं?", "danger-confirm", async () => {
+                try {
+                    const q = query(collection(db, "portal_comments"));
+                    const querySnapshot = await getDocs(q);
+                    querySnapshot.forEach(async (docSnap) => {
+                        await deleteDoc(doc(db, "portal_comments", docSnap.id));
+                    });
+                    showModal("सफल", "सभी मैसेज डेटाबेस से हटा दिए गए हैं।", "alert");
+                } catch (error) {
+                    showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert");
+                }
+            });
+        });
+
+        // 1. नया कमेंट पोस्ट करना
+        postMainBtn.addEventListener('click', async () => {
+            const text = mainInput.value.trim();
+            const rawUserIdInput = nameInput.value;
+            const normalizedInput = normalizeID(rawUserIdInput);
+
+            if (!isAdminLoggedIn && !rawUserIdInput.trim()) {
+                showModal("जानकारी", "कृपया अपना User ID दर्ज करें!", "alert");
+                return;
+            }
+            if (!text) {
+                showModal("जानकारी", "कृपया मैसेज बॉक्स में कुछ लिखें!", "alert");
+                return;
+            }
+
+            let displayName = "";
+
+            if (isAdminLoggedIn) {
+                if (rawUserIdInput.trim() && studentData[normalizedInput]) {
+                    displayName = studentData[normalizedInput]; 
+                } else if (rawUserIdInput.trim()) {
+                    displayName = rawUserIdInput.trim(); 
+                } else {
+                    displayName = "Admin";
+                }
+            } else {
+                if (studentData[normalizedInput]) {
+                    displayName = studentData[normalizedInput]; 
+                } else {
+                    showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert");
+                    return;
+                }
+            }
+
+            const userRole = isAdminLoggedIn ? 'admin' : 'student';
+
+            try {
+                await addDoc(collection(db, "portal_comments"), {
+                    userName: displayName, 
+                    text: text,
+                    role: userRole,
+                    parentId: null,
+                    timestamp: serverTimestamp()
+                });
+                mainInput.value = ''; 
+            } catch (error) {
+                showModal("सर्वर त्रुटि", "मैसेज नहीं गया! कृपया कनेक्शन की जाँच करें।", "alert");
+            }
+        });
+
+        // 2. रिप्लाई पोस्ट करना
+        window.postReply = async function(parentId, inputId) {
+            const replyInput = document.getElementById(inputId);
+            const text = replyInput.value.trim();
+            const rawUserIdInput = nameInput.value; 
+            const normalizedInput = normalizeID(rawUserIdInput);
+
+            if (!isAdminLoggedIn && !rawUserIdInput.trim()) {
+                showModal("जानकारी", "रिप्लाई करने से पहले ऊपर अपना User ID दर्ज करें!", "alert");
+                return;
+            }
+            if (!text) {
+                showModal("जानकारी", "कृपया रिप्लाई बॉक्स में कुछ लिखें!", "alert");
+                return;
+            }
+
+            let displayName = "";
+
+            if (isAdminLoggedIn) {
+                if (rawUserIdInput.trim() && studentData[normalizedInput]) {
+                    displayName = studentData[normalizedInput];
+                } else if (rawUserIdInput.trim()) {
+                    displayName = rawUserIdInput.trim(); 
+                } else {
+                    displayName = "Admin";
+                }
+            } else {
+                if (studentData[normalizedInput]) {
+                    displayName = studentData[normalizedInput];
+                } else {
+                    showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert");
+                    return;
+                }
+            }
+
+            const userRole = isAdminLoggedIn ? 'admin' : 'student';
+
+            try {
+                await addDoc(collection(db, "portal_comments"), {
+                    userName: displayName,
+                    text: text,
+                    role: userRole, 
+                    parentId: parentId,
+                    timestamp: serverTimestamp()
+                });
+                replyInput.value = '';
+                toggleReplyBox('replyBox_' + parentId); 
+            } catch (error) {
+                console.error("रिप्लाई भेजने में त्रुटि:", error);
+            }
+        };
+
+        // 3. सिंगल मैसेज डिलीट करना
+        window.deleteComment = async function(commentId) {
+            if (!isAdminLoggedIn) return; 
+
+            try {
+                await deleteDoc(doc(db, "portal_comments", commentId));
+            } catch (error) {
+                showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert");
+            }
+        };
+
+        window.toggleReplyBox = function(boxId) {
+            const box = document.getElementById(boxId);
+            if(box) box.classList.toggle('active');
+        };
+
+        // 4. लाइव डेटाबेस से कमेंट्स रेंडर करना
+        const q = query(collection(db, "portal_comments"), orderBy("timestamp", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            const allDocs = [];
+            snapshot.forEach(doc => {
+                allDocs.push({ id: doc.id, ...doc.data() });
+            });
+
+            const mainComments = allDocs.filter(d => !d.parentId);
+            const replies = allDocs.filter(d => d.parentId);
+
+            if (mainComments.length === 0) {
+                commentsListEl.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-weight: 500;">अभी कोई चर्चा नहीं हुई है। अपना पहला मैसेज भेजें!</p>';
+                return;
+            }
+
+            commentsListEl.innerHTML = '';
+            const deleteStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
+
+            mainComments.forEach(comment => {
+                const commentReplies = replies.filter(r => r.parentId === comment.id);
+                commentReplies.sort((a, b) => (a.timestamp?.toMillis() || 0) - (b.timestamp?.toMillis() || 0));
+                
+                let repliesHTML = '';
+                commentReplies.forEach(reply => {
+                    const isReplyAdmin = reply.role === 'admin';
+                    const rBadgeHTML = isReplyAdmin ? `<span class="admin-badge">Admin</span>` : '';
+                    const rAvatarClass = isReplyAdmin ? `avatar admin-avatar` : `avatar`;
+                    const rContentClass = isReplyAdmin ? `comment-content admin-comment` : `comment-content`;
+                    const rAvatarStyle = !isReplyAdmin ? `style="width:35px; height:35px; font-size:14px; background: rgba(255,255,255,0.7);"` : `style="width:35px; height:35px; font-size:14px;"`;
+
+                    repliesHTML += `
+                        <div class="comment-box">
+                            <div class="${rAvatarClass}" ${rAvatarStyle}>${reply.userName.charAt(0).toUpperCase()}</div>
+                            <div class="${rContentClass}">
+                                <div class="comment-header">
+                                    <span class="user-name">${reply.userName} ${rBadgeHTML}</span>
+                                </div>
+                                <div class="comment-text">${reply.text}</div>
+                                <div class="comment-actions">
+                                    <button class="delete-btn admin-delete-btn" style="${deleteStyle}" onclick="deleteComment('${reply.id}')">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const isAdmin = comment.role === 'admin';
+                const badgeHTML = isAdmin ? `<span class="admin-badge">Admin</span>` : '';
+                const avatarClass = isAdmin ? `avatar admin-avatar` : `avatar`;
+                const contentClass = isAdmin ? `comment-content admin-comment` : `comment-content`;
+
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment-box';
+                commentElement.innerHTML = `
+                    <div class="${avatarClass}">${comment.userName.charAt(0).toUpperCase()}</div>
+                    <div class="${contentClass}">
+                        <div class="comment-header">
+                            <span class="user-name">${comment.userName} ${badgeHTML}</span>
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                        <div class="comment-actions">
+                            <button class="action-btn" onclick="toggleReplyBox('replyBox_${comment.id}')">Reply</button>
+                            <button class="delete-btn admin-delete-btn" style="${deleteStyle}" onclick="deleteComment('${comment.id}')">Delete</button>
+                        </div>
+
+                        <div class="reply-input-wrapper" id="replyBox_${comment.id}">
+                            <textarea id="replyInput_${comment.id}" placeholder="Type your reply..." style="min-height: 50px; margin-bottom: 5px;"></textarea>
+                            <button class="submit-btn" style="padding: 6px 15px; font-size: 13px;" onclick="postReply('${comment.id}', 'replyInput_${comment.id}')">Send 📨</button>
+                            <div style="clear: both;"></div>
+                        </div>
+
+                        <div class="replies-container">
+                            ${repliesHTML}
+                        </div>
+                    </div>
+                `;
+                commentsListEl.appendChild(commentElement);
+            });
+        });
+    </script>
+</body>
+</html>
