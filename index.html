@@ -24,7 +24,6 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Glassmorphism Background Gradient */
         body {
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             color: var(--text-main);
@@ -111,15 +110,8 @@
             justify-content: center;
         }
 
-        .delete-all-clear-btn:hover {
-            background: rgba(185, 28, 28, 1);
-        }
-
-        .delete-all-clear-btn.show {
-            width: 65px;
-            padding: 5px 12px;
-            opacity: 1;
-        }
+        .delete-all-clear-btn:hover { background: rgba(185, 28, 28, 1); }
+        .delete-all-clear-btn.show { width: 65px; padding: 5px 12px; opacity: 1; }
 
         .portal-container {
             max-width: 800px;
@@ -133,26 +125,11 @@
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
         }
 
-        .header-section {
-            margin-bottom: 25px;
-        }
+        .header-section { margin-bottom: 25px; }
+        .header-title { font-size: 26px; font-weight: 600; margin-bottom: 5px; color: #111827; }
+        .header-subtitle { color: var(--text-muted); font-size: 14px; }
 
-        .header-title {
-            font-size: 26px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #111827;
-        }
-
-        .header-subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .user-setup {
-            margin-bottom: 25px;
-        }
-
+        .user-setup { margin-bottom: 25px; }
         .user-setup input[type="text"] {
             padding: 10px 15px;
             background: rgba(255, 255, 255, 0.5);
@@ -165,17 +142,12 @@
             max-width: 300px;
             transition: border-color 0.3s;
         }
-
         .user-setup input[type="text"]:focus {
             border-color: rgba(37, 99, 235, 0.8);
             background: rgba(255, 255, 255, 0.7);
         }
 
-        .comment-input-area {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 40px;
-        }
+        .comment-input-area { display: flex; gap: 15px; margin-bottom: 40px; }
 
         .avatar {
             width: 45px;
@@ -194,9 +166,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        .input-wrapper {
-            flex-grow: 1;
-        }
+        .input-wrapper { flex-grow: 1; }
 
         textarea {
             width: 100%;
@@ -212,11 +182,7 @@
             transition: all 0.3s ease;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
         }
-
-        textarea:focus {
-            background: rgba(255, 255, 255, 0.7);
-            border-color: var(--primary-color);
-        }
+        textarea:focus { background: rgba(255, 255, 255, 0.7); border-color: var(--primary-color); }
 
         .submit-btn {
             margin-top: 10px;
@@ -233,22 +199,10 @@
             float: right;
             box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
         }
+        .submit-btn:hover { background: var(--primary-hover); }
 
-        .submit-btn:hover {
-            background: var(--primary-hover);
-        }
-
-        .comments-list {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            clear: both;
-        }
-
-        .comment-box {
-            display: flex;
-            gap: 15px;
-        }
+        .comments-list { display: flex; flex-direction: column; gap: 25px; clear: both; }
+        .comment-box { display: flex; gap: 15px; }
 
         .comment-content {
             background: rgba(255, 255, 255, 0.45);
@@ -286,28 +240,22 @@
             backdrop-filter: blur(2px);
         }
 
-        .comment-header {
+        .comment-header { display: flex; align-items: center; margin-bottom: 10px; }
+        .user-name { font-weight: 600; font-size: 15px; }
+        .comment-text { font-size: 15px; line-height: 1.6; color: #374151; white-space: pre-wrap; }
+
+        /* --- Actions Layout --- */
+        .comment-actions-container {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .user-name {
-            font-weight: 600;
-            font-size: 15px;
-        }
-
-        .comment-text {
-            font-size: 15px;
-            line-height: 1.6;
-            color: #374151;
-        }
-
-        .comment-actions {
             margin-top: 12px;
-            display: flex;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
+
+        .left-actions { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+        .right-actions { display: flex; align-items: center; }
 
         .action-btn {
             background: none;
@@ -318,10 +266,20 @@
             cursor: pointer;
             transition: color 0.2s ease;
         }
+        .action-btn:hover { color: #2563eb; }
 
-        .action-btn:hover {
-            color: #2563eb;
+        /* --- New User Actions (Edit/Delete) --- */
+        .user-action-btn {
+            background: none;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
         }
+        .user-action-btn:hover { opacity: 0.7; }
+        .user-action-btn.edit { color: #2563eb; }
+        .user-action-btn.delete { color: #ef4444; }
 
         .delete-btn {
             background: none;
@@ -333,9 +291,26 @@
             transition: color 0.2s ease;
             display: none;
         }
+        .delete-btn:hover { color: #b91c1c; }
 
-        .delete-btn:hover {
-            color: #b91c1c;
+        /* --- New Like Button --- */
+        .like-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            color: #1f2937;
+        }
+        .like-btn:hover { 
+            background: rgba(255,255,255,0.95); 
+            transform: scale(1.05); 
         }
 
         .replies-container {
@@ -348,15 +323,10 @@
             gap: 15px;
         }
 
-        .reply-input-wrapper {
-            display: none;
-            margin-top: 15px;
-        }
-        
-        .reply-input-wrapper.active {
-            display: block;
-        }
+        .reply-input-wrapper { display: none; margin-top: 15px; }
+        .reply-input-wrapper.active { display: block; }
 
+        /* --- Modal Styles --- */
         .modal-overlay {
             display: none; 
             position: fixed;
@@ -371,13 +341,10 @@
             transition: opacity 0.3s ease;
         }
 
-        .modal-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
+        .modal-overlay.show { display: flex; opacity: 1; }
 
         .modal-box {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
             border: 1px solid rgba(255, 255, 255, 0.6);
@@ -391,29 +358,27 @@
             transition: transform 0.3s ease;
         }
 
-        .modal-overlay.show .modal-box {
-            transform: translateY(0);
-        }
+        .modal-overlay.show .modal-box { transform: translateY(0); }
 
-        .modal-title {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #111827;
+        .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #111827; }
+        .modal-message { font-size: 15px; color: #4b5563; margin-bottom: 25px; line-height: 1.5; }
+        
+        /* New Edit Input inside Modal */
+        #modalEditInput {
+            display: none;
+            width: 100%;
+            min-height: 80px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #ccc;
+            outline: none;
+            resize: vertical;
+            font-size: 14px;
         }
+        #modalEditInput:focus { border-color: var(--primary-color); }
 
-        .modal-message {
-            font-size: 15px;
-            color: #4b5563;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
+        .modal-actions { display: flex; justify-content: center; gap: 15px; }
 
         .modal-btn {
             padding: 10px 25px;
@@ -424,23 +389,11 @@
             border: none;
             transition: background 0.3s;
         }
-
-        .btn-cancel {
-            background: rgba(229, 231, 235, 0.7);
-            color: #374151;
-        }
+        .btn-cancel { background: rgba(229, 231, 235, 0.7); color: #374151; }
         .btn-cancel:hover { background: rgba(209, 213, 219, 0.9); }
-
-        .btn-ok {
-            background: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
-        }
+        .btn-ok { background: var(--primary-color); color: white; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
         .btn-ok:hover { background: var(--primary-hover); }
-        .btn-ok-danger {
-            background: rgba(220, 38, 38, 0.9);
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
-        }
+        .btn-ok-danger { background: rgba(220, 38, 38, 0.9); box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2); }
         .btn-ok-danger:hover { background: rgba(185, 28, 28, 1); }
 
     </style>
@@ -456,7 +409,6 @@
     </div>
 
     <div class="portal-container">
-        
         <div class="header-section">
             <h1 class="header-title">Teacher & Students Community 👨‍👩‍👧‍👦</h1>
             <p class="header-subtitle">अपने सवाल पूछें और अन्य छात्रों या शिक्षक से चर्चा करें।</p>
@@ -483,6 +435,7 @@
         <div class="modal-box">
             <h3 class="modal-title" id="modalTitle">संदेश</h3>
             <p class="modal-message" id="modalMessage">यहाँ टेक्स्ट होगा</p>
+            <textarea id="modalEditInput"></textarea>
             <div class="modal-actions">
                 <button class="modal-btn btn-cancel" id="modalCancelBtn">Cancel</button>
                 <button class="modal-btn btn-ok" id="modalOkBtn">OK</button>
@@ -491,8 +444,9 @@
     </div>
 
     <script type="module">
+        // Added updateDoc for Editing and Liking functionality
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCpbl_PZ6veAe1Wvg1vJCYzBM3sqaH-Pss",
@@ -507,9 +461,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // ==========================================
-        // 🔒 USER ID TO NAME MAPPING (छात्रों की आईडी और नाम)
-        // ==========================================
+        // 🔒 USER ID MAPPING
         const studentData = {
             "cm2007": "Chandramani",
             "omi2009": "Munna Kumar",
@@ -535,7 +487,9 @@
             "khushbu1234": "Khushbu kumari",
             "22/08/....": "Laxman",
             "2009": "Anjali.kumari",
-            "123456": "Nishant / Sadhna / Chandni", 
+            "123456n": "Nishant Yadav",
+            "123456s": "Sadhna kumari",
+            "123456c": "Chandni kumari",
             "yadav123": "Bablu",
             "ahiran302": "Ritesh",
             "sak1234": "Sakshi Kumari",
@@ -560,15 +514,17 @@
         const mainInput = document.getElementById('mainCommentInput');
         const nameInput = document.getElementById('userNameInput');
         const mainAvatar = document.getElementById('mainAvatar');
-        
         const adminPinInput = document.getElementById('adminPinInput');
         const deleteAllDockBtn = document.getElementById('deleteAllDockBtn');
         
         let isAdminLoggedIn = false;
+        let globalDocs = []; // स्टोर करने के लिए ताकि लाइव रेंडर हो सके
 
+        // Modal Logic
         const modal = document.getElementById('customModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalMessage = document.getElementById('modalMessage');
+        const modalEditInput = document.getElementById('modalEditInput');
         const modalCancelBtn = document.getElementById('modalCancelBtn');
         const modalOkBtn = document.getElementById('modalOkBtn');
         let modalConfirmCallback = null;
@@ -577,6 +533,9 @@
             modalTitle.innerText = title;
             modalMessage.innerText = message;
             
+            modalEditInput.style.display = 'none';
+            modalMessage.style.display = 'block';
+
             if (type === 'alert') {
                 modalCancelBtn.style.display = 'none';
                 modalOkBtn.className = 'modal-btn btn-ok';
@@ -585,44 +544,51 @@
                 modalCancelBtn.style.display = 'inline-block';
                 modalOkBtn.className = 'modal-btn btn-ok-danger';
                 modalOkBtn.innerText = 'Delete';
+            } else if (type === 'edit-confirm') {
+                modalCancelBtn.style.display = 'inline-block';
+                modalOkBtn.className = 'modal-btn btn-ok';
+                modalOkBtn.innerText = 'Save';
+                modalEditInput.style.display = 'block';
+                modalMessage.style.display = 'none';
             }
 
             modal.classList.add('show');
             modalConfirmCallback = onConfirm;
         }
 
-        modalCancelBtn.onclick = () => modal.classList.remove('show');
+        modalCancelBtn.onclick = () => {
+            modal.classList.remove('show');
+            modalEditInput.style.display = 'none';
+        };
+
         modalOkBtn.onclick = () => {
             modal.classList.remove('show');
             if(modalConfirmCallback) modalConfirmCallback();
         };
 
-        // Avatar Update - ID टाइप करते ही असली नाम का पहला अक्षर दिखेगा
+        // ID बदलते ही बटन्स (Edit/Delete) दिखने के लिए लाइव रेंडर
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
             const normalized = normalizeID(rawId);
-            
             if (studentData[normalized]) {
                 mainAvatar.innerText = studentData[normalized].charAt(0).toUpperCase();
             } else {
                 mainAvatar.innerText = rawId ? rawId.charAt(0).toUpperCase() : 'S';
             }
+            renderComments(); // ID टाइप करते ही मैसेज ओनरशिप चेक होगी
         });
 
-        // Admin PIN Verification
         adminPinInput.addEventListener('input', () => {
             if (adminPinInput.value.trim().toLowerCase() === 'xyz') {
                 isAdminLoggedIn = true;
                 deleteAllDockBtn.classList.add('show');
-                document.querySelectorAll('.admin-delete-btn').forEach(btn => btn.style.display = 'inline-block');
             } else {
                 isAdminLoggedIn = false;
                 deleteAllDockBtn.classList.remove('show');
-                document.querySelectorAll('.admin-delete-btn').forEach(btn => btn.style.display = 'none');
             }
+            renderComments();
         });
 
-        // Delete All
         deleteAllDockBtn.addEventListener('click', () => {
             showModal("चेतावनी!", "क्या आप वाकई सभी मैसेज हमेशा के लिए हटाना चाहते हैं?", "danger-confirm", async () => {
                 try {
@@ -631,14 +597,12 @@
                     querySnapshot.forEach(async (docSnap) => {
                         await deleteDoc(doc(db, "portal_comments", docSnap.id));
                     });
-                    showModal("सफल", "सभी मैसेज डेटाबेस से हटा दिए गए हैं।", "alert");
                 } catch (error) {
                     showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert");
                 }
             });
         });
 
-        // 1. नया कमेंट पोस्ट करना
         postMainBtn.addEventListener('click', async () => {
             const text = mainInput.value.trim();
             const rawUserIdInput = nameInput.value;
@@ -654,101 +618,107 @@
             }
 
             let displayName = "";
-
             if (isAdminLoggedIn) {
-                if (rawUserIdInput.trim() && studentData[normalizedInput]) {
-                    displayName = studentData[normalizedInput]; 
-                } else if (rawUserIdInput.trim()) {
-                    displayName = rawUserIdInput.trim(); 
-                } else {
-                    displayName = "Admin";
-                }
+                if (rawUserIdInput.trim() && studentData[normalizedInput]) displayName = studentData[normalizedInput]; 
+                else if (rawUserIdInput.trim()) displayName = rawUserIdInput.trim(); 
+                else displayName = "Admin";
             } else {
-                if (studentData[normalizedInput]) {
-                    displayName = studentData[normalizedInput]; 
-                } else {
-                    showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert");
-                    return;
-                }
+                if (studentData[normalizedInput]) displayName = studentData[normalizedInput]; 
+                else { showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert"); return; }
             }
-
-            const userRole = isAdminLoggedIn ? 'admin' : 'student';
 
             try {
                 await addDoc(collection(db, "portal_comments"), {
                     userName: displayName, 
                     text: text,
-                    role: userRole,
+                    role: isAdminLoggedIn ? 'admin' : 'student',
                     parentId: null,
+                    likes: 0, // नया लाइक फील्ड
                     timestamp: serverTimestamp()
                 });
                 mainInput.value = ''; 
-            } catch (error) {
-                showModal("सर्वर त्रुटि", "मैसेज नहीं गया! कृपया कनेक्शन की जाँच करें।", "alert");
-            }
+            } catch (error) { showModal("सर्वर त्रुटि", "मैसेज नहीं गया!", "alert"); }
         });
 
-        // 2. रिप्लाई पोस्ट करना
         window.postReply = async function(parentId, inputId) {
             const replyInput = document.getElementById(inputId);
             const text = replyInput.value.trim();
             const rawUserIdInput = nameInput.value; 
             const normalizedInput = normalizeID(rawUserIdInput);
 
-            if (!isAdminLoggedIn && !rawUserIdInput.trim()) {
-                showModal("जानकारी", "रिप्लाई करने से पहले ऊपर अपना User ID दर्ज करें!", "alert");
-                return;
-            }
-            if (!text) {
-                showModal("जानकारी", "कृपया रिप्लाई बॉक्स में कुछ लिखें!", "alert");
-                return;
-            }
+            if (!isAdminLoggedIn && !rawUserIdInput.trim()) { showModal("जानकारी", "रिप्लाई करने से पहले ऊपर अपना User ID दर्ज करें!", "alert"); return; }
+            if (!text) { showModal("जानकारी", "कृपया रिप्लाई बॉक्स में कुछ लिखें!", "alert"); return; }
 
             let displayName = "";
-
             if (isAdminLoggedIn) {
-                if (rawUserIdInput.trim() && studentData[normalizedInput]) {
-                    displayName = studentData[normalizedInput];
-                } else if (rawUserIdInput.trim()) {
-                    displayName = rawUserIdInput.trim(); 
-                } else {
-                    displayName = "Admin";
-                }
+                if (rawUserIdInput.trim() && studentData[normalizedInput]) displayName = studentData[normalizedInput];
+                else if (rawUserIdInput.trim()) displayName = rawUserIdInput.trim(); 
+                else displayName = "Admin";
             } else {
-                if (studentData[normalizedInput]) {
-                    displayName = studentData[normalizedInput];
-                } else {
-                    showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert");
-                    return;
-                }
+                if (studentData[normalizedInput]) displayName = studentData[normalizedInput];
+                else { showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert"); return; }
             }
-
-            const userRole = isAdminLoggedIn ? 'admin' : 'student';
 
             try {
                 await addDoc(collection(db, "portal_comments"), {
                     userName: displayName,
                     text: text,
-                    role: userRole, 
+                    role: isAdminLoggedIn ? 'admin' : 'student', 
                     parentId: parentId,
                     timestamp: serverTimestamp()
                 });
                 replyInput.value = '';
                 toggleReplyBox('replyBox_' + parentId); 
-            } catch (error) {
-                console.error("रिप्लाई भेजने में त्रुटि:", error);
-            }
+            } catch (error) { console.error(error); }
         };
 
-        // 3. सिंगल मैसेज डिलीट करना
+        // --- NEW FEATURES (Edit, User Delete, Likes) ---
+        
         window.deleteComment = async function(commentId) {
-            if (!isAdminLoggedIn) return; 
+            if (!isAdminLoggedIn) return; // Admin Only General Delete
+            try { await deleteDoc(doc(db, "portal_comments", commentId)); } 
+            catch (error) { console.error(error); }
+        };
 
-            try {
-                await deleteDoc(doc(db, "portal_comments", commentId));
-            } catch (error) {
-                showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert");
+        window.deleteUserComment = function(commentId) {
+            showModal("मैसेज डिलीट", "क्या आप वाकई अपना यह मैसेज डिलीट करना चाहते हैं?", "danger-confirm", async () => {
+                try { await deleteDoc(doc(db, "portal_comments", commentId)); } 
+                catch (error) { showModal("त्रुटि", "डिलीट करने में समस्या आई।", "alert"); }
+            });
+        };
+
+        window.editUserComment = function(commentId) {
+            const comment = globalDocs.find(d => d.id === commentId);
+            if(!comment) return;
+            
+            modalEditInput.value = comment.text; // पुराना मैसेज बॉक्स में सेट करें
+            
+            showModal("मैसेज एडिट करें ✏️", "", "edit-confirm", async () => {
+                const newText = modalEditInput.value.trim();
+                if(newText && newText !== comment.text) {
+                    try {
+                        await updateDoc(doc(db, "portal_comments", commentId), { text: newText });
+                    } catch (error) { showModal("त्रुटि", "अपडेट करने में समस्या आई।", "alert"); }
+                }
+            });
+        };
+
+        window.toggleLike = async function(commentId, currentLikes) {
+            const likeKey = 'liked_' + commentId;
+            const isLiked = localStorage.getItem(likeKey);
+            let newLikes = currentLikes || 0;
+            
+            if (isLiked) {
+                localStorage.removeItem(likeKey);
+                newLikes = Math.max(0, newLikes - 1);
+            } else {
+                localStorage.setItem(likeKey, 'true');
+                newLikes = newLikes + 1;
             }
+            
+            try {
+                await updateDoc(doc(db, "portal_comments", commentId), { likes: newLikes });
+            } catch (error) { console.error("Like error", error); }
         };
 
         window.toggleReplyBox = function(boxId) {
@@ -756,17 +726,18 @@
             if(box) box.classList.toggle('active');
         };
 
-        // 4. लाइव डेटाबेस से कमेंट्स रेंडर करना
+        // Live Realtime Listener
         const q = query(collection(db, "portal_comments"), orderBy("timestamp", "desc"));
-        
         onSnapshot(q, (snapshot) => {
-            const allDocs = [];
-            snapshot.forEach(doc => {
-                allDocs.push({ id: doc.id, ...doc.data() });
-            });
+            globalDocs = [];
+            snapshot.forEach(doc => { globalDocs.push({ id: doc.id, ...doc.data() }); });
+            renderComments();
+        });
 
-            const mainComments = allDocs.filter(d => !d.parentId);
-            const replies = allDocs.filter(d => d.parentId);
+        // Render Function
+        function renderComments() {
+            const mainComments = globalDocs.filter(d => !d.parentId);
+            const replies = globalDocs.filter(d => d.parentId);
 
             if (mainComments.length === 0) {
                 commentsListEl.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-weight: 500;">अभी कोई चर्चा नहीं हुई है। अपना पहला मैसेज भेजें!</p>';
@@ -774,7 +745,10 @@
             }
 
             commentsListEl.innerHTML = '';
-            const deleteStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
+            
+            // वर्तमान में टाइप किए गए ID का नाम
+            const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())];
+            const adminDelStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
 
             mainComments.forEach(comment => {
                 const commentReplies = replies.filter(r => r.parentId === comment.id);
@@ -788,6 +762,13 @@
                     const rContentClass = isReplyAdmin ? `comment-content admin-comment` : `comment-content`;
                     const rAvatarStyle = !isReplyAdmin ? `style="width:35px; height:35px; font-size:14px; background: rgba(255,255,255,0.7);"` : `style="width:35px; height:35px; font-size:14px;"`;
 
+                    // क्या वर्तमान छात्र इस रिप्लाई का मालिक है?
+                    const isReplyOwner = currentUserDisplayName && reply.userName === currentUserDisplayName;
+                    const userReplyActions = isReplyOwner ? `
+                        <button class="user-action-btn edit" onclick="editUserComment('${reply.id}')">Edit</button>
+                        <button class="user-action-btn delete" onclick="deleteUserComment('${reply.id}')">Delete</button>
+                    ` : '';
+
                     repliesHTML += `
                         <div class="comment-box">
                             <div class="${rAvatarClass}" ${rAvatarStyle}>${reply.userName.charAt(0).toUpperCase()}</div>
@@ -796,8 +777,11 @@
                                     <span class="user-name">${reply.userName} ${rBadgeHTML}</span>
                                 </div>
                                 <div class="comment-text">${reply.text}</div>
-                                <div class="comment-actions">
-                                    <button class="delete-btn admin-delete-btn" style="${deleteStyle}" onclick="deleteComment('${reply.id}')">Delete</button>
+                                <div class="comment-actions-container">
+                                    <div class="left-actions">
+                                        <button class="delete-btn admin-delete-btn" style="${adminDelStyle}" onclick="deleteComment('${reply.id}')">Del (Admin)</button>
+                                        ${userReplyActions}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -809,6 +793,22 @@
                 const avatarClass = isAdmin ? `avatar admin-avatar` : `avatar`;
                 const contentClass = isAdmin ? `comment-content admin-comment` : `comment-content`;
 
+                // मुख्य मैसेज के मालिक की जाँच
+                const isOwner = currentUserDisplayName && comment.userName === currentUserDisplayName;
+                const userMainActions = isOwner ? `
+                    <button class="user-action-btn edit" onclick="editUserComment('${comment.id}')">Edit</button>
+                    <button class="user-action-btn delete" onclick="deleteUserComment('${comment.id}')">Delete</button>
+                ` : '';
+
+                const likesCount = comment.likes || 0;
+                const likeHTML = `
+                    <div class="right-actions">
+                        <button class="like-btn" onclick="toggleLike('${comment.id}', ${likesCount})">
+                            ❤️ <span style="font-weight: 700; color:#1f2937;">${likesCount}</span>
+                        </button>
+                    </div>
+                `;
+
                 const commentElement = document.createElement('div');
                 commentElement.className = 'comment-box';
                 commentElement.innerHTML = `
@@ -818,9 +818,14 @@
                             <span class="user-name">${comment.userName} ${badgeHTML}</span>
                         </div>
                         <div class="comment-text">${comment.text}</div>
-                        <div class="comment-actions">
-                            <button class="action-btn" onclick="toggleReplyBox('replyBox_${comment.id}')">Reply</button>
-                            <button class="delete-btn admin-delete-btn" style="${deleteStyle}" onclick="deleteComment('${comment.id}')">Delete</button>
+                        
+                        <div class="comment-actions-container">
+                            <div class="left-actions">
+                                <button class="action-btn" onclick="toggleReplyBox('replyBox_${comment.id}')">Reply</button>
+                                <button class="delete-btn admin-delete-btn" style="${adminDelStyle}" onclick="deleteComment('${comment.id}')">Del (Admin)</button>
+                                ${userMainActions}
+                            </div>
+                            ${likeHTML}
                         </div>
 
                         <div class="reply-input-wrapper" id="replyBox_${comment.id}">
@@ -836,7 +841,7 @@
                 `;
                 commentsListEl.appendChild(commentElement);
             });
-        });
+        }
     </script>
 </body>
 </html>
