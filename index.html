@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Teachers And Students Community</title>
+    <title>मॉडर्न छात्र चर्चा पोर्टल</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
@@ -240,6 +240,19 @@
             backdrop-filter: blur(2px);
         }
 
+        /* --- New Time Text Styles --- */
+        .time-ago-text {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
         .comment-header { display: flex; align-items: center; margin-bottom: 10px; }
         .user-name { font-weight: 600; font-size: 15px; }
         .comment-text { font-size: 15px; line-height: 1.6; color: #374151; white-space: pre-wrap; }
@@ -444,7 +457,6 @@
     </div>
 
     <script type="module">
-        // Added updateDoc for Editing and Liking functionality
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
         import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, deleteDoc, doc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
@@ -518,7 +530,7 @@
         const deleteAllDockBtn = document.getElementById('deleteAllDockBtn');
         
         let isAdminLoggedIn = false;
-        let globalDocs = []; // स्टोर करने के लिए ताकि लाइव रेंडर हो सके
+        let globalDocs = []; 
 
         // Modal Logic
         const modal = document.getElementById('customModal');
@@ -566,7 +578,6 @@
             if(modalConfirmCallback) modalConfirmCallback();
         };
 
-        // ID बदलते ही बटन्स (Edit/Delete) दिखने के लिए लाइव रेंडर
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
             const normalized = normalizeID(rawId);
@@ -575,7 +586,7 @@
             } else {
                 mainAvatar.innerText = rawId ? rawId.charAt(0).toUpperCase() : 'S';
             }
-            renderComments(); // ID टाइप करते ही मैसेज ओनरशिप चेक होगी
+            renderComments(); 
         });
 
         adminPinInput.addEventListener('input', () => {
@@ -633,7 +644,7 @@
                     text: text,
                     role: isAdminLoggedIn ? 'admin' : 'student',
                     parentId: null,
-                    likes: 0, // नया लाइक फील्ड
+                    likes: 0,
                     timestamp: serverTimestamp()
                 });
                 mainInput.value = ''; 
@@ -671,11 +682,9 @@
                 toggleReplyBox('replyBox_' + parentId); 
             } catch (error) { console.error(error); }
         };
-
-        // --- NEW FEATURES (Edit, User Delete, Likes) ---
         
         window.deleteComment = async function(commentId) {
-            if (!isAdminLoggedIn) return; // Admin Only General Delete
+            if (!isAdminLoggedIn) return; 
             try { await deleteDoc(doc(db, "portal_comments", commentId)); } 
             catch (error) { console.error(error); }
         };
@@ -691,7 +700,7 @@
             const comment = globalDocs.find(d => d.id === commentId);
             if(!comment) return;
             
-            modalEditInput.value = comment.text; // पुराना मैसेज बॉक्स में सेट करें
+            modalEditInput.value = comment.text;
             
             showModal("मैसेज एडिट करें ✏️", "", "edit-confirm", async () => {
                 const newText = modalEditInput.value.trim();
@@ -726,7 +735,22 @@
             if(box) box.classList.toggle('active');
         };
 
-        // Live Realtime Listener
+        // --- New Time Calculation Helper ---
+        function getTimeString(timestamp) {
+            if (!timestamp) return 'अभी-अभी'; 
+            const now = Date.now();
+            const past = timestamp.toMillis();
+            const diffSec = Math.floor((now - past) / 1000);
+
+            if (diffSec < 60) return `${Math.max(1, diffSec)} सेकंड`;
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} मिनट`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} घंटे`;
+            const diffDay = Math.floor(diffHour / 24);
+            return `${diffDay} दिन`;
+        }
+
         const q = query(collection(db, "portal_comments"), orderBy("timestamp", "desc"));
         onSnapshot(q, (snapshot) => {
             globalDocs = [];
@@ -734,7 +758,6 @@
             renderComments();
         });
 
-        // Render Function
         function renderComments() {
             const mainComments = globalDocs.filter(d => !d.parentId);
             const replies = globalDocs.filter(d => d.parentId);
@@ -746,7 +769,6 @@
 
             commentsListEl.innerHTML = '';
             
-            // वर्तमान में टाइप किए गए ID का नाम
             const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())];
             const adminDelStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
 
@@ -762,7 +784,6 @@
                     const rContentClass = isReplyAdmin ? `comment-content admin-comment` : `comment-content`;
                     const rAvatarStyle = !isReplyAdmin ? `style="width:35px; height:35px; font-size:14px; background: rgba(255,255,255,0.7);"` : `style="width:35px; height:35px; font-size:14px;"`;
 
-                    // क्या वर्तमान छात्र इस रिप्लाई का मालिक है?
                     const isReplyOwner = currentUserDisplayName && reply.userName === currentUserDisplayName;
                     const userReplyActions = isReplyOwner ? `
                         <button class="user-action-btn edit" onclick="editUserComment('${reply.id}')">Edit</button>
@@ -793,7 +814,6 @@
                 const avatarClass = isAdmin ? `avatar admin-avatar` : `avatar`;
                 const contentClass = isAdmin ? `comment-content admin-comment` : `comment-content`;
 
-                // मुख्य मैसेज के मालिक की जाँच
                 const isOwner = currentUserDisplayName && comment.userName === currentUserDisplayName;
                 const userMainActions = isOwner ? `
                     <button class="user-action-btn edit" onclick="editUserComment('${comment.id}')">Edit</button>
@@ -809,11 +829,18 @@
                     </div>
                 `;
 
+                // --- Adding Time String for Main Messages Only ---
+                const timeString = getTimeString(comment.timestamp);
+
                 const commentElement = document.createElement('div');
                 commentElement.className = 'comment-box';
                 commentElement.innerHTML = `
                     <div class="${avatarClass}">${comment.userName.charAt(0).toUpperCase()}</div>
                     <div class="${contentClass}">
+                        
+                        <!-- New Time Display Added Here -->
+                        <div class="time-ago-text">${timeString}</div>
+
                         <div class="comment-header">
                             <span class="user-name">${comment.userName} ${badgeHTML}</span>
                         </div>
