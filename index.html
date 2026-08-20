@@ -240,17 +240,70 @@
             backdrop-filter: blur(2px);
         }
 
-        /* --- New Time Text Styles --- */
-        .time-ago-text {
+        /* --- New Top Right Container for Time and Pin --- */
+        .message-top-right {
             position: absolute;
             top: 8px;
             right: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .time-ago-text {
             font-size: 11px;
             color: var(--text-muted);
             font-weight: 500;
             background: rgba(255, 255, 255, 0.3);
             padding: 2px 6px;
             border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Animation */
+        }
+
+        /* Pin Wrapper & Button */
+        .pin-wrapper {
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+        }
+
+        .admin-mode .pin-wrapper {
+            width: 60px; /* Expands to make room, pushing time left */
+            opacity: 1;
+            margin-left: 6px;
+        }
+
+        .pin-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            color: #1f2937;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: background 0.2s;
+        }
+
+        .pin-btn:hover {
+            background: #fff;
+        }
+
+        .pinned-badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(37, 99, 235, 0.2);
         }
 
         .comment-header { display: flex; align-items: center; margin-bottom: 10px; }
@@ -281,7 +334,6 @@
         }
         .action-btn:hover { color: #2563eb; }
 
-        /* --- New User Actions (Edit/Delete) --- */
         .user-action-btn {
             background: none;
             border: none;
@@ -306,7 +358,6 @@
         }
         .delete-btn:hover { color: #b91c1c; }
 
-        /* --- New Like Button --- */
         .like-btn {
             background: rgba(255, 255, 255, 0.7);
             border: 1px solid rgba(255,255,255,0.9);
@@ -376,7 +427,6 @@
         .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #111827; }
         .modal-message { font-size: 15px; color: #4b5563; margin-bottom: 25px; line-height: 1.5; }
         
-        /* New Edit Input inside Modal */
         #modalEditInput {
             display: none;
             width: 100%;
@@ -439,6 +489,7 @@
             </div>
         </div>
 
+        <!-- Add .admin-mode class here dynamically when admin logs in -->
         <div class="comments-list" id="commentsList">
             <p style="text-align: center; color: var(--text-muted);">Loading Comments ⏳...</p>
         </div>
@@ -473,53 +524,23 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // 🔒 USER ID MAPPING
         const studentData = {
-            "cm2007": "Chandramani",
-            "omi2009": "Munna Kumar",
-            "pk2010": "Priyanshu kumar",
-            "234051190003": "PRIYE RANJAN KUMAR",
-            "skroy": "Santosh sir",
-            "nc2009": "Nisha kumari",
-            "1234": "Anshu",
-            "prity.rc2010.classes": "Prity kumari",
-            "29/05/2009": "Simple kumari",
-            "lebeta": "Satyam",
-            "nroy99991": "Nisha Roy",
-            "2026-27": "Niharika Bharti",
-            "amanraosahab": "Aman Kumar",
-            "9561": "komal kumari",
-            "j245": "Jaya kumari",
-            "sharmapritee8210": "Pritee sharma",
-            "3763": "Sachin kumar",
-            "ut8406": "Utkarsh Raj yadav",
-            "juli123": "Priyanshu kumari",
-            "@neharoy12345": "@neha roy",
-            "1234tanya": "Tanya",
-            "khushbu1234": "Khushbu kumari",
-            "22/08/....": "Laxman",
-            "2009": "Anjali.kumari",
-            "123456n": "Nishant Yadav",
-            "123456s": "Sadhna kumari",
-            "123456c": "Chandni kumari",
-            "yadav123": "Bablu",
-            "ahiran302": "Ritesh",
-            "sak1234": "Sakshi Kumari",
-            "8210": "Nikku Roy",
-            "848506": "Saloni",
-            "lakshmi@10": "Lakshmi kumari",
-            "rcprince": "PRINCE KUMAR",
-            "ankushkumar": "Ankush raj",
-            "4-2-2009": "Nutan kumari",
-            "pujak92": "Puja gupta",
-            "sk8485": "Sushant yadav",
-            "62060": "Sapna kumari",
-            "anjali": "Pushpanjali"
+            "cm2007": "Chandramani", "omi2009": "Munna Kumar", "pk2010": "Priyanshu kumar", 
+            "234051190003": "PRIYE RANJAN KUMAR", "skroy": "Santosh sir", "nc2009": "Nisha kumari",
+            "1234": "Anshu", "prity.rc2010.classes": "Prity kumari", "29/05/2009": "Simple kumari",
+            "lebeta": "Satyam", "nroy99991": "Nisha Roy", "2026-27": "Niharika Bharti",
+            "amanraosahab": "Aman Kumar", "9561": "komal kumari", "j245": "Jaya kumari",
+            "sharmapritee8210": "Pritee sharma", "3763": "Sachin kumar", "ut8406": "Utkarsh Raj yadav",
+            "juli123": "Priyanshu kumari", "@neharoy12345": "@neha roy", "1234tanya": "Tanya",
+            "khushbu1234": "Khushbu kumari", "22/08/....": "Laxman", "2009": "Anjali.kumari",
+            "123456n": "Nishant Yadav", "123456s": "Sadhna kumari", "123456c": "Chandni kumari",
+            "yadav123": "Bablu", "ahiran302": "Ritesh", "sak1234": "Sakshi Kumari",
+            "8210": "Nikku Roy", "848506": "Saloni", "lakshmi@10": "Lakshmi kumari",
+            "rcprince": "PRINCE KUMAR", "ankushkumar": "Ankush raj", "4-2-2009": "Nutan kumari",
+            "pujak92": "Puja gupta", "sk8485": "Sushant yadav", "62060": "Sapna kumari", "anjali": "Pushpanjali"
         };
 
-        function normalizeID(id) {
-            return id.toLowerCase().replace(/\s+/g, '');
-        }
+        function normalizeID(id) { return id.toLowerCase().replace(/\s+/g, ''); }
 
         const commentsListEl = document.getElementById('commentsList');
         const postMainBtn = document.getElementById('postMainBtn');
@@ -544,7 +565,6 @@
         function showModal(title, message, type, onConfirm = null) {
             modalTitle.innerText = title;
             modalMessage.innerText = message;
-            
             modalEditInput.style.display = 'none';
             modalMessage.style.display = 'block';
 
@@ -568,34 +588,27 @@
             modalConfirmCallback = onConfirm;
         }
 
-        modalCancelBtn.onclick = () => {
-            modal.classList.remove('show');
-            modalEditInput.style.display = 'none';
-        };
-
-        modalOkBtn.onclick = () => {
-            modal.classList.remove('show');
-            if(modalConfirmCallback) modalConfirmCallback();
-        };
+        modalCancelBtn.onclick = () => { modal.classList.remove('show'); modalEditInput.style.display = 'none'; };
+        modalOkBtn.onclick = () => { modal.classList.remove('show'); if(modalConfirmCallback) modalConfirmCallback(); };
 
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
             const normalized = normalizeID(rawId);
-            if (studentData[normalized]) {
-                mainAvatar.innerText = studentData[normalized].charAt(0).toUpperCase();
-            } else {
-                mainAvatar.innerText = rawId ? rawId.charAt(0).toUpperCase() : 'S';
-            }
+            if (studentData[normalized]) { mainAvatar.innerText = studentData[normalized].charAt(0).toUpperCase(); } 
+            else { mainAvatar.innerText = rawId ? rawId.charAt(0).toUpperCase() : 'S'; }
             renderComments(); 
         });
 
+        // --- Admin Login Event with Class Toggle for Animation ---
         adminPinInput.addEventListener('input', () => {
             if (adminPinInput.value.trim().toLowerCase() === 'xyz') {
                 isAdminLoggedIn = true;
                 deleteAllDockBtn.classList.add('show');
+                commentsListEl.classList.add('admin-mode'); // Triggers slide animation & shows pin
             } else {
                 isAdminLoggedIn = false;
                 deleteAllDockBtn.classList.remove('show');
+                commentsListEl.classList.remove('admin-mode'); // Reverts animation
             }
             renderComments();
         });
@@ -605,12 +618,8 @@
                 try {
                     const q = query(collection(db, "portal_comments"));
                     const querySnapshot = await getDocs(q);
-                    querySnapshot.forEach(async (docSnap) => {
-                        await deleteDoc(doc(db, "portal_comments", docSnap.id));
-                    });
-                } catch (error) {
-                    showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert");
-                }
+                    querySnapshot.forEach(async (docSnap) => { await deleteDoc(doc(db, "portal_comments", docSnap.id)); });
+                } catch (error) { showModal("त्रुटि", "मैसेज हटाने में समस्या आई।", "alert"); }
             });
         });
 
@@ -619,14 +628,8 @@
             const rawUserIdInput = nameInput.value;
             const normalizedInput = normalizeID(rawUserIdInput);
 
-            if (!isAdminLoggedIn && !rawUserIdInput.trim()) {
-                showModal("जानकारी", "कृपया अपना User ID दर्ज करें!", "alert");
-                return;
-            }
-            if (!text) {
-                showModal("जानकारी", "कृपया मैसेज बॉक्स में कुछ लिखें!", "alert");
-                return;
-            }
+            if (!isAdminLoggedIn && !rawUserIdInput.trim()) { showModal("जानकारी", "कृपया अपना User ID दर्ज करें!", "alert"); return; }
+            if (!text) { showModal("जानकारी", "कृपया मैसेज बॉक्स में कुछ लिखें!", "alert"); return; }
 
             let displayName = "";
             if (isAdminLoggedIn) {
@@ -645,6 +648,7 @@
                     role: isAdminLoggedIn ? 'admin' : 'student',
                     parentId: null,
                     likes: 0,
+                    pinned: false, // Added Pinned Status for new messages
                     timestamp: serverTimestamp()
                 });
                 mainInput.value = ''; 
@@ -672,11 +676,8 @@
 
             try {
                 await addDoc(collection(db, "portal_comments"), {
-                    userName: displayName,
-                    text: text,
-                    role: isAdminLoggedIn ? 'admin' : 'student', 
-                    parentId: parentId,
-                    timestamp: serverTimestamp()
+                    userName: displayName, text: text, role: isAdminLoggedIn ? 'admin' : 'student', 
+                    parentId: parentId, timestamp: serverTimestamp()
                 });
                 replyInput.value = '';
                 toggleReplyBox('replyBox_' + parentId); 
@@ -685,29 +686,24 @@
         
         window.deleteComment = async function(commentId) {
             if (!isAdminLoggedIn) return; 
-            try { await deleteDoc(doc(db, "portal_comments", commentId)); } 
-            catch (error) { console.error(error); }
+            try { await deleteDoc(doc(db, "portal_comments", commentId)); } catch (error) { console.error(error); }
         };
 
         window.deleteUserComment = function(commentId) {
             showModal("मैसेज डिलीट", "क्या आप वाकई अपना यह मैसेज डिलीट करना चाहते हैं?", "danger-confirm", async () => {
-                try { await deleteDoc(doc(db, "portal_comments", commentId)); } 
-                catch (error) { showModal("त्रुटि", "डिलीट करने में समस्या आई।", "alert"); }
+                try { await deleteDoc(doc(db, "portal_comments", commentId)); } catch (error) { showModal("त्रुटि", "डिलीट करने में समस्या आई।", "alert"); }
             });
         };
 
         window.editUserComment = function(commentId) {
             const comment = globalDocs.find(d => d.id === commentId);
             if(!comment) return;
-            
             modalEditInput.value = comment.text;
-            
             showModal("मैसेज एडिट करें ✏️", "", "edit-confirm", async () => {
                 const newText = modalEditInput.value.trim();
                 if(newText && newText !== comment.text) {
-                    try {
-                        await updateDoc(doc(db, "portal_comments", commentId), { text: newText });
-                    } catch (error) { showModal("त्रुटि", "अपडेट करने में समस्या आई।", "alert"); }
+                    try { await updateDoc(doc(db, "portal_comments", commentId), { text: newText }); } 
+                    catch (error) { showModal("त्रुटि", "अपडेट करने में समस्या आई।", "alert"); }
                 }
             });
         };
@@ -716,32 +712,26 @@
             const likeKey = 'liked_' + commentId;
             const isLiked = localStorage.getItem(likeKey);
             let newLikes = currentLikes || 0;
-            
-            if (isLiked) {
-                localStorage.removeItem(likeKey);
-                newLikes = Math.max(0, newLikes - 1);
-            } else {
-                localStorage.setItem(likeKey, 'true');
-                newLikes = newLikes + 1;
-            }
-            
+            if (isLiked) { localStorage.removeItem(likeKey); newLikes = Math.max(0, newLikes - 1); } 
+            else { localStorage.setItem(likeKey, 'true'); newLikes = newLikes + 1; }
+            try { await updateDoc(doc(db, "portal_comments", commentId), { likes: newLikes }); } catch (error) { console.error(error); }
+        };
+
+        window.toggleReplyBox = function(boxId) { const box = document.getElementById(boxId); if(box) box.classList.toggle('active'); };
+
+        // --- Toggle Pin Function ---
+        window.togglePin = async function(commentId, currentPinStatus) {
+            if (!isAdminLoggedIn) return;
             try {
-                await updateDoc(doc(db, "portal_comments", commentId), { likes: newLikes });
-            } catch (error) { console.error("Like error", error); }
+                await updateDoc(doc(db, "portal_comments", commentId), { pinned: !currentPinStatus });
+            } catch (error) { console.error("Pinning error", error); }
         };
 
-        window.toggleReplyBox = function(boxId) {
-            const box = document.getElementById(boxId);
-            if(box) box.classList.toggle('active');
-        };
-
-        // --- New Time Calculation Helper ---
         function getTimeString(timestamp) {
             if (!timestamp) return 'अभी-अभी'; 
             const now = Date.now();
             const past = timestamp.toMillis();
             const diffSec = Math.floor((now - past) / 1000);
-
             if (diffSec < 60) return `${Math.max(1, diffSec)} सेकंड`;
             const diffMin = Math.floor(diffSec / 60);
             if (diffMin < 60) return `${diffMin} मिनट`;
@@ -759,7 +749,7 @@
         });
 
         function renderComments() {
-            const mainComments = globalDocs.filter(d => !d.parentId);
+            let mainComments = globalDocs.filter(d => !d.parentId);
             const replies = globalDocs.filter(d => d.parentId);
 
             if (mainComments.length === 0) {
@@ -767,8 +757,13 @@
                 return;
             }
 
+            // --- Sorting Logic for Pinned Messages ---
+            // Pinned messages at top, unpinned below. Timestamp desc is maintained due to initial query order.
+            const pinnedComments = mainComments.filter(c => c.pinned);
+            const unpinnedComments = mainComments.filter(c => !c.pinned);
+            mainComments = [...pinnedComments, ...unpinnedComments];
+
             commentsListEl.innerHTML = '';
-            
             const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())];
             const adminDelStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
 
@@ -829,8 +824,12 @@
                     </div>
                 `;
 
-                // --- Adding Time String for Main Messages Only ---
                 const timeString = getTimeString(comment.timestamp);
+                const isPinned = comment.pinned || false;
+                
+                // Show 'Pinned' tag to all users if the message is pinned
+                const pinnedBadgeHTML = isPinned ? `<span class="pinned-badge">📍</span>` : '';
+                const pinBtnText = isPinned ? '📍 Unpin' : '📌 Pin';
 
                 const commentElement = document.createElement('div');
                 commentElement.className = 'comment-box';
@@ -838,11 +837,16 @@
                     <div class="${avatarClass}">${comment.userName.charAt(0).toUpperCase()}</div>
                     <div class="${contentClass}">
                         
-                        <!-- New Time Display Added Here -->
-                        <div class="time-ago-text">${timeString}</div>
+                        <!-- Pinned And Timing Section with Animation -->
+                        <div class="message-top-right">
+                            <div class="time-ago-text">${timeString}</div>
+                            <div class="pin-wrapper">
+                                <button class="pin-btn" onclick="togglePin('${comment.id}', ${isPinned})">${pinBtnText}</button>
+                            </div>
+                        </div>
 
                         <div class="comment-header">
-                            <span class="user-name">${comment.userName} ${badgeHTML}</span>
+                            <span class="user-name">${comment.userName} ${badgeHTML} ${pinnedBadgeHTML}</span>
                         </div>
                         <div class="comment-text">${comment.text}</div>
                         
