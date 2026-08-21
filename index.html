@@ -385,7 +385,7 @@
         <div class="dock-logo" id="dockLogoText" title="Click to open profile panel">RAINBOW CLASSES</div>
         <div class="admin-dock-controls">
             <input type="text" id="userNameInput" class="user-id-input" placeholder="ID">
-            <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="ADMIN 🔐">
+            <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="🧑‍💻Admin">
             <div id="deleteAllDockBtn" class="delete-all-clear-btn">Clear</div>
         </div>
     </div>
@@ -395,12 +395,12 @@
         <!-- Filter Banner -->
         <div class="back-to-home-banner" id="backToHomeBanner">
             <button class="back-btn-action" onclick="goBackToHome()">⬅ Back to Home Screen</button>
-            <div class="filter-status-text">आप सिर्फ अपने मैसेज देख रहे हैं।</div>
+            <div class="filter-status-text">यह केवल आपका संदेश है।</div>
         </div>
 
         <div class="header-section" id="mainHeaderSection">
             <h1 class="header-title">Teachers & Students Community</h1>
-            <p class="header-subtitle">अभी यह सभी छात्रों के लिए उपलब्ध नहीं है। संतोष सर के द्वारा जिन बच्चो को इसमें जोड़ा जायेगा वे बच्चे यहाँ आपस में संपर्क मे रहेंगे, ये एक-दूसरे के साथ संपर्क मे रहेंगे। पढ़ाई से संबंधित बाते कर सकेंगे।</p>
+            <p class="header-subtitle">Welcom To All Off You 👋.</p>
         </div>
 
         <div class="comments-list" id="commentsList">
@@ -418,10 +418,10 @@
         
         <div class="input-wrapper-bottom">
             <textarea id="mainCommentInput" placeholder="Type..." rows="1"></textarea>
-            <button type="button" id="micBtn" class="mic-btn-bottom" title="ऑडियो रिकॉर्ड करें">🎤</button>
+            <button type="button" id="micBtn" class="mic-btn-bottom" title="ऑडियो रिकॉर्ड करें">🎙️</button>
         </div>
 
-        <button class="send-btn-bottom" id="postMainBtn">📨</button>
+        <button class="send-btn-bottom" id="postMainBtn">➤</button>
     </div>
 
     <div id="fullScreenImageModal" class="fullscreen-image-modal">
@@ -453,8 +453,8 @@
             <div class="app-grid">
                 <!-- Slot 1: All Messages Button -->
                 <div class="grid-item" onclick="activateMyMessagesFilter()">
-                    <div class="grid-icon bg-all-msg">📁</div>
-                    <div class="grid-text">All<br>Message</div>
+                    <div class="grid-icon bg-all-msg">💬</div>
+                    <div class="grid-text">My<br>Message</div>
                 </div>
                 
                 <!-- Slots 2 to 16: Placeholders -->
@@ -495,22 +495,22 @@
         const db = getFirestore(app);
 
         const studentData = {
-            "cm010": "🧑‍💻 Chandramani", "omi100": "👦 Munna Kumar", "pk121": "👦 Priyanshu kumar", 
-            "prk30": "👨‍🏫 PRIYE RANJAN KUMAR", "sk100": "👨‍🏫 Santosh sir", "harry": "👨‍💼 Kishan Raj",
-            "sk180": "👨‍🏫 Shambhu Sir", "sk450": "👨‍🏫 Sanjiv Sir", "rk120": "👨‍🏫 Raushan Sir", 
-            "185428": "👦 Satyam Kumar", "629748": "👦 Shivam Kumar - 1", "952863": "👦 Niraj Kumar", 
-            "952853": "👦 Shivam Kumar - 2", "597426": "👦 Sachin Kumar", "975795": "👦 Sunny Kumar", 
-            "119621": "👦 Aayush Kumar - 1 (DM)", "442073": "👦 Utkarsh Kumar", "448521": "👦 Avinash Kumar", 
-            "951074": "👦 Sushant Kumar", "700636": "👦 Aayush Kumar - 2 (MP)", "274170": "👦 Deepak Kumar", 
-            "273806": "👦 Nishant Kumar", "374260": "👦 Ritesh Kumar", "269632": "👦 Bablu Kumar", "328537": "👦 Prince Kumar", 
-            "375269": "👧 Kajal Kumari - 2 (MO)", "386436": "👧 Anjali Kumari", "537964": "👧 Pushpanjali Kumari", 
-            "182528": "👧 Sadhna Kumari", "100636": "👧 Neha Kumari - 1 (MO)", "274279": "👧 Saloni Kumari", 
-            "972332": "👧 Sapna Kumari", "207112": "👧 Chandni Kumari - 1", "260416": "👧 Priyanshu Kumari - 1", 
-            "241724": "👧 Nisha Kumari - 1", "842875": "👧 Prity (simple)", "651157": "👧 Chandni Kumari - 2", 
-            "771852": "👧 Chandni Kumari - 3", "577698": "👧 Nisha Kumari - 2", "650095": "👧 Sakshi Kumari", 
-            "855048": "👧 Niharika Kumari", "658046": "👧 Tanya Kumari", "665802": "👧 Prity Kumari", 
-            "485285": "👧 Kajal Kumari - 1", "875875": "👧 Khushbu Kumari", "735483": "👧 Priti Sharma", 
-            "883484": "👧 Jaya Kumari", "358624": "👧 Nikku Kumari", "648150": "👧 Komal Kumari", "678138": "👧 Neha Kumari"
+            "cm010": "🧑🏻‍💻 Chandramani", "omi100": "🤵🏻 Munna Kumar", "pk121": "🤵🏻 Priyanshu kumar", 
+            "prk30": "👨🏻‍🏫 PRIYE RANJAN KUMAR", "sk100": "👨🏻‍🏫 Santosh sir", "harry": "👨🏻‍🏭 Kishan Raj",
+            "sk180": "👨🏻‍🏫 Shambhu Sir", "sk450": "👨🏻‍🏫 Sanjiv Sir", "rk120": "👨🏻‍🏫 Raushan Sir", 
+            "185428": "🤵🏻 Satyam Kumar", "629748": "🤵🏻 Shivam Kumar - 1", "952863": "🤵🏻 Niraj Kumar", 
+            "952853": "🤵🏻 Shivam Kumar - 2", "597426": "🤵🏻 Sachin Kumar", "975795": "🤵🏻 Sunny Kumar", 
+            "119621": "🤵🏻 Aayush Kumar - 1 (DM)", "442073": "🤵🏻 Utkarsh Kumar", "448521": "🤵🏻 Avinash Kumar", 
+            "951074": "🤵🏻 Sushant Kumar", "700636": "🤵🏻 Aayush Kumar - 2 (MP)", "274170": "🤵🏻 Deepak Kumar", 
+            "273806": "🤵🏻 Nishant Kumar", "374260": "🤵🏻 Ritesh Kumar", "269632": "🤵🏻 Bablu Kumar", "328537": "🤵🏻 Prince Kumar", 
+            "375269": "🤵🏻‍♀️ Kajal Kumari - 2 (MO)", "386436": "🤵🏻‍♀️ Anjali Kumari", "537964": "🤵🏻‍♀️ Pushpanjali Kumari", 
+            "182528": "🤵🏻‍♀️ Sadhna Kumari", "100636": "🤵🏻‍♀️ Neha Kumari - 1 (MO)", "274279": "🤵🏻‍♀️ Saloni Kumari", 
+            "972332": "🤵🏻‍♀️ Sapna Kumari", "207112": "🤵🏻‍♀️ Chandni Kumari - 1", "260416": "🤵🏻‍♀️ Priyanshu Kumari - 1", 
+            "241724": "🤵🏻‍♀️ Nisha Kumari - 1", "842875": "🤵🏻‍♀️ Prity (simple)", "651157": "🤵🏻‍♀️ Chandni Kumari - 2", 
+            "771852": "🤵🏻‍♀️ Chandni Kumari - 3", "577698": "🤵🏻‍♀️ Nisha Kumari - 2", "650095": "🤵🏻‍♀️ Sakshi Kumari", 
+            "855048": "🤵🏻‍♀️ Niharika Kumari", "658046": "🤵🏻‍♀️ Tanya Kumari", "665802": "🤵🏻‍♀️ Prity Kumari", 
+            "485285": "🤵🏻‍♀️ Kajal Kumari - 1", "875875": "🤵🏻‍♀️ Khushbu Kumari", "735483": "🤵🏻‍♀️ Priti Sharma", 
+            "883484": "🤵🏻‍♀️ Jaya Kumari", "358624": "🤵🏻‍♀️ Nikku Kumari", "648150": "🤵🏻‍♀️ Komal Kumari", "678138": "🤵🏻‍♀️ Neha Kumari"
         };
 
         function normalizeID(id) { return id.toLowerCase().replace(/\s+/g, ''); }
@@ -643,7 +643,7 @@
             } else if (audioState === 'recorded') {
                 selectedBase64Audio = null;
                 audioState = 'idle';
-                micBtn.innerText = '🎤';
+                micBtn.innerText = '🎙️';
                 micBtn.title = 'ऑडियो रिकॉर्ड करें';
             }
         });
@@ -660,7 +660,7 @@
                     const otherId = a.id.replace('audio_', '');
                     const otherBtn = document.getElementById('playBtn_' + otherId);
                     const otherStatus = document.getElementById('audioStatus_' + otherId);
-                    if (otherBtn) otherBtn.innerText = '▶';
+                    if (otherBtn) otherBtn.innerText = '▶️';
                     if (otherStatus) otherStatus.innerText = 'Click to play';
                 }
             });
@@ -671,12 +671,12 @@
                 if(status) status.innerText = 'Playing...';
             } else {
                 audio.pause();
-                btn.innerText = '▶';
+                btn.innerText = '▶️';
                 if(status) status.innerText = 'Paused';
             }
 
             audio.onended = () => {
-                btn.innerText = '▶';
+                btn.innerText = '▶️';
                 if(status) status.innerText = 'Click to play';
             };
         };
@@ -913,7 +913,7 @@
 
                 selectedBase64Audio = null;
                 audioState = 'idle';
-                micBtn.innerText = '🎤';
+                micBtn.innerText = '🎙️';
                 micBtn.classList.remove('recording');
                 micBtn.title = 'ऑडियो रिकॉर्ड करें';
 
