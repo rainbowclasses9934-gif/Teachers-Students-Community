@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title> Teachers 👨‍🏫 & Students 👨‍👨‍👧‍👦 Community</title>
+    <title> Teachers & Students Community</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
@@ -24,6 +24,12 @@
             font-family: 'Inter', sans-serif;
         }
 
+        /* Prevent Chrome pull-to-refresh on mobile */
+        html, body {
+            overscroll-behavior: none;
+            overscroll-behavior-y: none;
+        }
+
         body {
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             color: var(--text-main);
@@ -31,7 +37,6 @@
             min-height: 100vh;
             background-attachment: fixed;
             -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: none;
         }
 
         /* --- Top Fixed Dock --- */
@@ -51,78 +56,30 @@
             align-items: center;
             padding: 0 15px;
             z-index: 99999;
-            transform: translate3d(0, 0, 0);
-            -webkit-transform: translate3d(0, 0, 0);
         }
 
-        .dock-logo {
-            font-size: 15px;
-            font-weight: 700;
-            color: #111827;
-            white-space: nowrap;
-            letter-spacing: 0.5px;
-        }
-
-        .admin-dock-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .dock-logo { font-size: 15px; font-weight: 700; color: #111827; }
+        .admin-dock-controls { display: flex; align-items: center; gap: 8px; }
 
         .admin-pin-input {
-            padding: 5px 12px;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(5px);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            outline: none;
-            font-size: 11px;
-            width: 110px;
-            text-align: center;
-            font-weight: 600;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
-        }
-
-        .admin-pin-input:focus {
-            background: rgba(255, 255, 255, 0.9);
-            border-color: rgba(37, 99, 235, 0.5);
+            padding: 5px 12px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(5px);
+            border: 1px solid var(--border-color); border-radius: 20px; outline: none;
+            font-size: 11px; width: 110px; text-align: center; font-weight: 600;
+            transition: all 0.4s;
         }
 
         .delete-all-clear-btn {
-            width: 0;
-            padding: 5px 0;
-            opacity: 0;
-            background: rgba(220, 38, 38, 0.85);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: 600;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 0; padding: 5px 0; opacity: 0; background: rgba(220, 38, 38, 0.85); color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 20px; cursor: pointer;
+            font-size: 11px; font-weight: 600; text-align: center; overflow: hidden;
+            transition: all 0.4s; display: flex; align-items: center; justify-content: center;
         }
-
-        .delete-all-clear-btn:hover { background: rgba(185, 28, 28, 1); }
         .delete-all-clear-btn.show { width: 65px; padding: 5px 12px; opacity: 1; }
 
         .portal-container {
-            max-width: 800px;
-            margin: 70px auto 40px auto;
-            background: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: var(--radius-md);
-            padding: 30px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            max-width: 800px; margin: 70px auto 40px auto; background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-md); padding: 30px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
         }
 
         .header-section { margin-bottom: 25px; }
@@ -131,333 +88,170 @@
 
         .user-setup { margin-bottom: 25px; }
         .user-setup input[type="text"] {
-            padding: 10px 15px;
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(5px);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            outline: none;
-            font-size: 14px;
-            width: 100%;
-            max-width: 300px;
-            transition: border-color 0.3s;
-        }
-        .user-setup input[type="text"]:focus {
-            border-color: rgba(37, 99, 235, 0.8);
-            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 15px; background: rgba(255, 255, 255, 0.5); border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm); outline: none; font-size: 14px; width: 100%; max-width: 300px;
         }
 
-        .comment-input-area { display: flex; gap: 15px; margin-bottom: 40px; }
+        .comment-input-area { display: flex; gap: 10px; margin-bottom: 40px; }
 
         .avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.8);
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-size: 18px;
-            flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            width: 35px; height: 35px; border-radius: 50%; background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255,255,255,0.8); color: #2563eb; display: flex;
+            align-items: center; justify-content: center; font-weight: 600; font-size: 16px;
+            flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
+        .reply-avatar { width: 28px !important; height: 28px !important; font-size: 13px !important; }
 
-        .input-wrapper { flex-grow: 1; }
-
+        .input-wrapper { flex-grow: 1; display: flex; flex-direction: column; }
         textarea {
-            width: 100%;
-            min-height: 80px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(5px);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            resize: vertical;
-            outline: none;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+            width: 100%; min-height: 80px; padding: 12px; background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border-color); border-radius: var(--radius-sm); resize: vertical;
+            outline: none; font-size: 14px;
         }
-        textarea:focus { background: rgba(255, 255, 255, 0.7); border-color: var(--primary-color); }
+
+        /* Image Upload UI Tools */
+        .action-buttons-wrapper {
+            display: flex; justify-content: space-between; align-items: center; margin-top: 10px;
+        }
+        
+        .upload-section { display: flex; align-items: center; gap: 8px; }
+        
+        .image-upload-btn {
+            background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(0,0,0,0.1);
+            padding: 6px 12px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+        }
+        .image-upload-btn:hover { background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .image-status { font-size: 12px; color: #059669; font-weight: 600; display: none; }
 
         .submit-btn {
-            margin-top: 10px;
-            background: var(--primary-color);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(5px);
-            padding: 10px 20px;
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.3s ease;
-            float: right;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+            background: var(--primary-color); color: white; border: none;
+            padding: 8px 20px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; font-weight: 600;
         }
-        .submit-btn:hover { background: var(--primary-hover); }
 
-        .comments-list { display: flex; flex-direction: column; gap: 25px; clear: both; }
-        .comment-box { display: flex; gap: 15px; }
+        /* Image Display inside Comments */
+        .comment-image {
+            max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 10px;
+            cursor: zoom-in; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* Fullscreen Image Modal */
+        .fullscreen-image-modal {
+            display: none; position: fixed; z-index: 9999999; top: 0; left: 0;
+            width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
+            align-items: center; justify-content: center;
+        }
+        .fullscreen-image-modal.show { display: flex; animation: fadeIn 0.3s; }
+        .fullscreen-content { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .close-fullscreen {
+            position: absolute; top: 20px; right: 30px; color: white; font-size: 35px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .close-fullscreen:hover { color: #ef4444; }
+
+        .comments-list { display: flex; flex-direction: column; gap: 20px; clear: both; }
+        .comment-box { display: flex; gap: 10px; width: 100%; }
 
         .comment-content {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 18px;
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            flex-grow: 1;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px);
+            padding: 12px 15px; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.6);
+            flex-grow: 1; position: relative; width: 100%;
         }
 
-        .admin-comment {
-            background: rgba(254, 242, 242, 0.55) !important; 
-            border: 1px solid rgba(252, 165, 165, 0.5);
-        }
-
-        .admin-avatar {
-            background: rgba(239, 68, 68, 0.8) !important; 
-            color: white !important;
-            border: none;
-        }
-
+        .admin-comment { background: rgba(254, 242, 242, 0.65) !important; }
+        .admin-avatar { background: rgba(239, 68, 68, 0.9) !important; color: white !important; border: none; }
         .admin-badge {
-            background: rgba(239, 68, 68, 0.9);
-            color: white;
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 6px;
-            margin-left: 8px;
-            font-weight: bold;
-            display: inline-block;
-            vertical-align: middle;
-            backdrop-filter: blur(2px);
+            background: rgba(239, 68, 68, 0.9); color: white; font-size: 10px; padding: 2px 6px;
+            border-radius: 4px; margin-left: 6px; display: inline-block;
         }
 
-        /* --- New Top Right Container for Time and Pin --- */
-        .message-top-right {
-            position: absolute;
-            top: 8px;
-            right: 12px;
-            display: flex;
-            align-items: center;
-        }
+        .message-top-right { position: absolute; top: 8px; right: 12px; display: flex; align-items: center; }
+        .time-ago-text { font-size: 11px; color: var(--text-muted); background: rgba(255, 255, 255, 0.5); padding: 2px 6px; border-radius: 4px; }
+        
+        .pinned-badge { background: rgba(37, 99, 235, 0.1); color: #2563eb; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
 
-        .time-ago-text {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 500;
-            background: rgba(255, 255, 255, 0.3);
-            padding: 2px 6px;
-            border-radius: 4px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Animation */
-        }
+        .comment-header { display: flex; align-items: center; margin-bottom: 6px; }
+        .user-name { font-weight: 600; font-size: 14px; }
+        .comment-text { font-size: 14px; line-height: 1.5; color: #374151; white-space: pre-wrap; word-wrap: break-word;}
 
-        /* Pin Wrapper & Button */
-        .pin-wrapper {
-            width: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-        }
+        .comment-actions-container { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; flex-wrap: wrap; gap: 8px; }
+        .left-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
-        .admin-mode .pin-wrapper {
-            width: 60px; /* Expands to make room, pushing time left */
-            opacity: 1;
-            margin-left: 6px;
-        }
-
-        .pin-btn {
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-            padding: 2px 8px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            text-align: center;
-            color: #1f2937;
-            white-space: nowrap;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            transition: background 0.2s;
-        }
-
-        .pin-btn:hover {
-            background: #fff;
-        }
-
-        .pinned-badge {
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 8px;
-            font-weight: 600;
-            border: 1px solid rgba(37, 99, 235, 0.2);
-        }
-
-        .comment-header { display: flex; align-items: center; margin-bottom: 10px; }
-        .user-name { font-weight: 600; font-size: 15px; }
-        .comment-text { font-size: 15px; line-height: 1.6; color: #374151; white-space: pre-wrap; }
-
-        /* --- Actions Layout --- */
-        .comment-actions-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 12px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .left-actions { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
-        .right-actions { display: flex; align-items: center; }
-
-        .action-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
+        .action-btn { background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
         .action-btn:hover { color: #2563eb; }
-
-        .user-action-btn {
-            background: none;
-            border: none;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s;
+        
+        .view-reply-wrapper { position: relative; display: inline-block; }
+        .view-reply-btn { background: none; border: none; color: #2563eb; font-size: 12px; font-weight: 600; cursor: pointer; transition: color 0.2s; }
+        .view-reply-btn:hover { color: #1d4ed8; text-decoration: underline; }
+        .reply-count-badge {
+            position: absolute; top: -10px; right: -15px; background: #ef4444; color: white;
+            font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
-        .user-action-btn:hover { opacity: 0.7; }
-        .user-action-btn.edit { color: #2563eb; }
-        .user-action-btn.delete { color: #ef4444; }
 
-        .delete-btn {
-            background: none;
-            border: none;
-            color: #ef4444;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s ease;
-            display: none;
+        .reply-owner-delete {
+            position: absolute; top: 6px; right: 8px; background: rgba(239, 68, 68, 0.1); color: #ef4444;
+            border: none; border-radius: 4px; width: 20px; height: 20px; font-size: 11px; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
         }
-        .delete-btn:hover { color: #b91c1c; }
+        .reply-owner-delete:hover { background: #ef4444; color: white; }
+
+        .user-action-btn { background: none; border: none; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .user-action-btn.edit { color: #2563eb; } .user-action-btn.delete { color: #ef4444; }
+        .delete-btn { background: none; border: none; color: #ef4444; font-size: 12px; cursor: pointer; display: none; }
 
         .like-btn {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255,255,255,0.9);
-            border-radius: 20px;
-            padding: 5px 12px;
-            font-size: 13px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-            color: #1f2937;
-        }
-        .like-btn:hover { 
-            background: rgba(255,255,255,0.95); 
-            transform: scale(1.05); 
+            background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px;
+            padding: 4px 10px; font-size: 12px; cursor: pointer; display: flex; gap: 4px; align-items: center;
         }
 
         .replies-container {
-            margin-top: 15px;
-            margin-left: 10px;
-            border-left: 2px solid rgba(37, 99, 235, 0.2);
-            padding-left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+            margin-top: 12px; margin-left: 5px; border-left: 2px solid rgba(37, 99, 235, 0.2);
+            padding-left: 12px; display: none; flex-direction: column; gap: 12px;
+            animation: fadeIn 0.3s ease-in-out;
         }
+        .replies-container.show { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        .reply-input-wrapper { display: none; margin-top: 15px; }
+        .reply-input-wrapper { display: none; margin-top: 10px; }
         .reply-input-wrapper.active { display: block; }
 
-        /* --- Modal Styles --- */
+        /* Modal Styles */
         .modal-overlay {
-            display: none; 
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 999999; 
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(8px); z-index: 999999;
+            align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
         }
-
         .modal-overlay.show { display: flex; opacity: 1; }
-
         .modal-box {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: var(--radius-md);
-            padding: 30px;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
+            background: rgba(255, 255, 255, 0.95); border-radius: var(--radius-md); padding: 25px;
+            width: 90%; max-width: 400px; text-align: center;
         }
+        .modal-title { font-size: 18px; margin-bottom: 10px; }
+        .modal-message { font-size: 14px; color: #4b5563; margin-bottom: 20px; }
+        #modalEditInput { display: none; width: 100%; min-height: 80px; margin-bottom: 20px; padding: 10px; border-radius: var(--radius-sm); border: 1px solid #ccc; font-size: 14px; }
+        .modal-actions { display: flex; justify-content: center; gap: 10px; }
+        .modal-btn { padding: 8px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-cancel { background: #e5e7eb; color: #374151; }
+        .btn-ok { background: var(--primary-color); color: white; }
+        .btn-ok-danger { background: #dc2626; color: white; }
 
-        .modal-overlay.show .modal-box { transform: translateY(0); }
-
-        .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #111827; }
-        .modal-message { font-size: 15px; color: #4b5563; margin-bottom: 25px; line-height: 1.5; }
-        
-        #modalEditInput {
-            display: none;
-            width: 100%;
-            min-height: 80px;
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: var(--radius-sm);
-            border: 1px solid #ccc;
-            outline: none;
-            resize: vertical;
-            font-size: 14px;
+        /* MODIFIED: Admin Buttons Container Styles (Background and border removed) */
+        .admin-action-dock {
+            display: none; width: 100%; margin-top: 12px;
+            justify-content: center; gap: 15px; align-items: center;
         }
-        #modalEditInput:focus { border-color: var(--primary-color); }
-
-        .modal-actions { display: flex; justify-content: center; gap: 15px; }
-
-        .modal-btn {
-            padding: 10px 25px;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-            transition: background 0.3s;
+        .admin-mode .admin-action-dock {
+            display: flex; animation: fadeIn 0.3s;
         }
-        .btn-cancel { background: rgba(229, 231, 235, 0.7); color: #374151; }
-        .btn-cancel:hover { background: rgba(209, 213, 219, 0.9); }
-        .btn-ok { background: var(--primary-color); color: white; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
-        .btn-ok:hover { background: var(--primary-hover); }
-        .btn-ok-danger { background: rgba(220, 38, 38, 0.9); box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2); }
-        .btn-ok-danger:hover { background: rgba(185, 28, 28, 1); }
+        .admin-dock-btn {
+            background: #fff; border: 1px solid rgba(0, 0, 0, 0.15);
+            padding: 6px 15px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .admin-dock-btn:hover { background: #f9fafb; }
+        .admin-dock-btn.pin { color: #2563eb; }
+        .admin-dock-btn.delete { color: #dc2626; }
 
     </style>
 </head>
@@ -466,14 +260,14 @@
     <div class="top-dock">
         <div class="dock-logo">RAINBOW CLASSES</div>
         <div class="admin-dock-controls">
-            <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="ADMIN PIN 🔐">
+            <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="ADMIN 🔐">
             <div id="deleteAllDockBtn" class="delete-all-clear-btn">Clear</div>
         </div>
     </div>
 
     <div class="portal-container">
         <div class="header-section">
-            <h1 class="header-title">Teachers 👨‍🏫 & Students 👨‍👩‍👧‍👦 Community </h1>
+            <h1 class="header-title">Teachers & Students Community </h1>
             <p class="header-subtitle"> अभी यह सभी क्षात्रों के लिए उपलब्ध नहीं है। संतोष सर के द्वारा जिन बच्चो को इसमें जोड़ा जायेगा वे बच्चे यहाँ आपस में संपर्क मे रहेंगे, ये एक-दूसरे के साथ संपर्क मे रहेंगे। पढ़ाई से संबंधित बाते कर सकेंगे। </p>
         </div>
 
@@ -484,15 +278,27 @@
         <div class="comment-input-area">
             <div class="avatar" id="mainAvatar">S</div> 
             <div class="input-wrapper">
-                <textarea id="mainCommentInput" placeholder="अपना सवाल या विचार यहाँ लिखें..."></textarea>
-                <button class="submit-btn" id="postMainBtn">Send 📨</button>
+                <textarea id="mainCommentInput" placeholder="Type..."></textarea>
+                
+                <div class="action-buttons-wrapper">
+                    <div class="upload-section">
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <label for="imageInput" class="image-upload-btn" title="कोई फोटो चुनें">➕ image</label>
+                        <span id="imageStatusText" class="image-status">✔️ Selected</span>
+                    </div>
+                    <button class="submit-btn" id="postMainBtn">Send 📨</button>
+                </div>
             </div>
         </div>
 
-        <!-- Add .admin-mode class here dynamically when admin logs in -->
         <div class="comments-list" id="commentsList">
             <p style="text-align: center; color: var(--text-muted);">Loading Comments ⏳...</p>
         </div>
+    </div>
+
+    <div id="fullScreenImageModal" class="fullscreen-image-modal">
+        <span class="close-fullscreen" onclick="closeFullscreen()">&times;</span>
+        <img class="fullscreen-content" id="expandedImg">
     </div>
 
     <div class="modal-overlay" id="customModal">
@@ -526,7 +332,8 @@
 
         const studentData = {
             "cm2007": "Chandramani", "omi2009": "Munna Kumar", "pk2010": "Priyanshu kumar", 
-            "234051190003": "PRIYE RANJAN KUMAR", "skroy": "Santosh sir", "harry": "Kishan Raj"
+            "234051190003": "PRIYE RANJAN KUMAR", "skroy": "Santosh sir", "harry": "Kishan Raj",
+            "nroy99991": "Nisha Kumari", "sak123": "Sakshi Kumari"
         };
 
         function normalizeID(id) { return id.toLowerCase().replace(/\s+/g, ''); }
@@ -539,10 +346,13 @@
         const adminPinInput = document.getElementById('adminPinInput');
         const deleteAllDockBtn = document.getElementById('deleteAllDockBtn');
         
+        const imageInput = document.getElementById('imageInput');
+        const imageStatusText = document.getElementById('imageStatusText');
+        let selectedBase64Image = null;
+
         let isAdminLoggedIn = false;
         let globalDocs = []; 
 
-        // Modal Logic
         const modal = document.getElementById('customModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalMessage = document.getElementById('modalMessage');
@@ -550,6 +360,34 @@
         const modalCancelBtn = document.getElementById('modalCancelBtn');
         const modalOkBtn = document.getElementById('modalOkBtn');
         let modalConfirmCallback = null;
+
+        let isPopupActive = false;
+
+        window.addEventListener('popstate', function(e) {
+            if (isPopupActive) {
+                document.getElementById('fullScreenImageModal').classList.remove('show');
+                modal.classList.remove('show');
+                modalEditInput.style.display = 'none';
+                isPopupActive = false;
+            }
+        });
+
+        window.openFullscreen = function(imageSrc) {
+            const fsModal = document.getElementById('fullScreenImageModal');
+            const fsImg = document.getElementById('expandedImg');
+            fsImg.src = imageSrc;
+            fsModal.classList.add('show');
+            isPopupActive = true;
+            history.pushState({ popup: true }, '');
+        };
+
+        window.closeFullscreen = function() {
+            document.getElementById('fullScreenImageModal').classList.remove('show');
+            if (isPopupActive) {
+                isPopupActive = false;
+                history.back(); 
+            }
+        };
 
         function showModal(title, message, type, onConfirm = null) {
             modalTitle.innerText = title;
@@ -575,10 +413,21 @@
 
             modal.classList.add('show');
             modalConfirmCallback = onConfirm;
+            isPopupActive = true;
+            history.pushState({ popup: true }, '');
         }
 
-        modalCancelBtn.onclick = () => { modal.classList.remove('show'); modalEditInput.style.display = 'none'; };
-        modalOkBtn.onclick = () => { modal.classList.remove('show'); if(modalConfirmCallback) modalConfirmCallback(); };
+        function closeMyModal() {
+            modal.classList.remove('show'); 
+            modalEditInput.style.display = 'none';
+            if (isPopupActive) {
+                isPopupActive = false;
+                history.back();
+            }
+        }
+
+        modalCancelBtn.onclick = () => { closeMyModal(); };
+        modalOkBtn.onclick = () => { closeMyModal(); if(modalConfirmCallback) modalConfirmCallback(); };
 
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
@@ -588,16 +437,15 @@
             renderComments(); 
         });
 
-        // --- Admin Login Event with Class Toggle for Animation ---
         adminPinInput.addEventListener('input', () => {
             if (adminPinInput.value.trim().toLowerCase() === 'xyz') {
                 isAdminLoggedIn = true;
                 deleteAllDockBtn.classList.add('show');
-                commentsListEl.classList.add('admin-mode'); // Triggers slide animation & shows pin
+                commentsListEl.classList.add('admin-mode');
             } else {
                 isAdminLoggedIn = false;
                 deleteAllDockBtn.classList.remove('show');
-                commentsListEl.classList.remove('admin-mode'); // Reverts animation
+                commentsListEl.classList.remove('admin-mode');
             }
             renderComments();
         });
@@ -612,13 +460,51 @@
             });
         });
 
+        imageInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 800; 
+                        const MAX_HEIGHT = 800;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                        } else {
+                            if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        selectedBase64Image = canvas.toDataURL('image/jpeg', 0.7); 
+                        imageStatusText.style.display = 'inline-block';
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            } else {
+                selectedBase64Image = null;
+                imageStatusText.style.display = 'none';
+            }
+        });
+
         postMainBtn.addEventListener('click', async () => {
             const text = mainInput.value.trim();
             const rawUserIdInput = nameInput.value;
             const normalizedInput = normalizeID(rawUserIdInput);
 
             if (!isAdminLoggedIn && !rawUserIdInput.trim()) { showModal("जानकारी", "कृपया अपना User ID दर्ज करें!", "alert"); return; }
-            if (!text) { showModal("जानकारी", "कृपया मैसेज बॉक्स में कुछ लिखें!", "alert"); return; }
+            if (!text && !selectedBase64Image) { showModal("जानकारी", "कृपया कुछ लिखें या कोई फोटो चुनें!", "alert"); return; }
+
+            postMainBtn.innerText = "Sending...⏳";
+            postMainBtn.disabled = true;
 
             let displayName = "";
             if (isAdminLoggedIn) {
@@ -627,21 +513,31 @@
                 else displayName = "Admin";
             } else {
                 if (studentData[normalizedInput]) displayName = studentData[normalizedInput]; 
-                else { showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert"); return; }
+                else { 
+                    showModal("एक्सेस मना है 🚫", "आपका User ID गलत है या सूची में पंजीकृत नहीं है।", "alert"); 
+                    postMainBtn.innerText = "Send 📨"; postMainBtn.disabled = false;
+                    return; 
+                }
             }
 
             try {
                 await addDoc(collection(db, "portal_comments"), {
-                    userName: displayName, 
-                    text: text,
+                    userName: displayName, text: text, 
+                    imageUrl: selectedBase64Image || null,
                     role: isAdminLoggedIn ? 'admin' : 'student',
-                    parentId: null,
-                    likes: 0,
-                    pinned: false, // Added Pinned Status for new messages
-                    timestamp: serverTimestamp()
+                    parentId: null, likes: 0, pinned: false, timestamp: serverTimestamp()
                 });
+                
                 mainInput.value = ''; 
-            } catch (error) { showModal("सर्वर त्रुटि", "मैसेज नहीं गया!", "alert"); }
+                imageInput.value = '';
+                selectedBase64Image = null;
+                imageStatusText.style.display = 'none';
+            } catch (error) { 
+                showModal("सर्वर त्रुटि", "मैसेज नहीं गया! शायद इमेज बहुत बड़ी है।", "alert"); 
+            } finally {
+                postMainBtn.innerText = "Send 📨";
+                postMainBtn.disabled = false;
+            }
         });
 
         window.postReply = async function(parentId, inputId) {
@@ -679,7 +575,7 @@
         };
 
         window.deleteUserComment = function(commentId) {
-            showModal("मैसेज डिलीट", "क्या आप वाकई अपना यह मैसेज डिलीट करना चाहते हैं?", "danger-confirm", async () => {
+            showModal("मैसेज डिलीट", "क्या आप वाकई यह मैसेज/रिप्लाई डिलीट करना चाहते हैं?", "danger-confirm", async () => {
                 try { await deleteDoc(doc(db, "portal_comments", commentId)); } catch (error) { showModal("त्रुटि", "डिलीट करने में समस्या आई।", "alert"); }
             });
         };
@@ -707,13 +603,15 @@
         };
 
         window.toggleReplyBox = function(boxId) { const box = document.getElementById(boxId); if(box) box.classList.toggle('active'); };
+        
+        window.toggleReplies = function(commentId) {
+            const box = document.getElementById('repliesBox_' + commentId);
+            if(box) box.classList.toggle('show');
+        };
 
-        // --- Toggle Pin Function ---
         window.togglePin = async function(commentId, currentPinStatus) {
             if (!isAdminLoggedIn) return;
-            try {
-                await updateDoc(doc(db, "portal_comments", commentId), { pinned: !currentPinStatus });
-            } catch (error) { console.error("Pinning error", error); }
+            try { await updateDoc(doc(db, "portal_comments", commentId), { pinned: !currentPinStatus }); } catch (error) { console.error("Pinning error", error); }
         };
 
         function getTimeString(timestamp) {
@@ -746,8 +644,6 @@
                 return;
             }
 
-            // --- Sorting Logic for Pinned Messages ---
-            // Pinned messages at top, unpinned below. Timestamp desc is maintained due to initial query order.
             const pinnedComments = mainComments.filter(c => c.pinned);
             const unpinnedComments = mainComments.filter(c => !c.pinned);
             mainComments = [...pinnedComments, ...unpinnedComments];
@@ -760,24 +656,32 @@
                 const commentReplies = replies.filter(r => r.parentId === comment.id);
                 commentReplies.sort((a, b) => (a.timestamp?.toMillis() || 0) - (b.timestamp?.toMillis() || 0));
                 
+                const replyCount = commentReplies.length;
+                const isMainOwner = currentUserDisplayName && comment.userName === currentUserDisplayName;
+                let hasUserReplied = false;
+
                 let repliesHTML = '';
                 commentReplies.forEach(reply => {
                     const isReplyAdmin = reply.role === 'admin';
                     const rBadgeHTML = isReplyAdmin ? `<span class="admin-badge">Admin</span>` : '';
-                    const rAvatarClass = isReplyAdmin ? `avatar admin-avatar` : `avatar`;
+                    const rAvatarClass = isReplyAdmin ? `avatar admin-avatar reply-avatar` : `avatar reply-avatar`;
                     const rContentClass = isReplyAdmin ? `comment-content admin-comment` : `comment-content`;
-                    const rAvatarStyle = !isReplyAdmin ? `style="width:35px; height:35px; font-size:14px; background: rgba(255,255,255,0.7);"` : `style="width:35px; height:35px; font-size:14px;"`;
 
                     const isReplyOwner = currentUserDisplayName && reply.userName === currentUserDisplayName;
+                    if(isReplyOwner) hasUserReplied = true; 
+
                     const userReplyActions = isReplyOwner ? `
                         <button class="user-action-btn edit" onclick="editUserComment('${reply.id}')">Edit</button>
-                        <button class="user-action-btn delete" onclick="deleteUserComment('${reply.id}')">Delete</button>
+                        <button class="user-action-btn delete" onclick="deleteUserComment('${reply.id}')">Del</button>
                     ` : '';
+
+                    const ownerDeleteHTML = isMainOwner ? `<button class="reply-owner-delete" onclick="deleteUserComment('${reply.id}')" title="Delete this reply">✕</button>` : '';
 
                     repliesHTML += `
                         <div class="comment-box">
-                            <div class="${rAvatarClass}" ${rAvatarStyle}>${reply.userName.charAt(0).toUpperCase()}</div>
-                            <div class="${rContentClass}">
+                            <div class="${rAvatarClass}">${reply.userName.charAt(0).toUpperCase()}</div>
+                            <div class="${rContentClass}" style="position:relative; padding-top:14px;">
+                                ${ownerDeleteHTML}
                                 <div class="comment-header">
                                     <span class="user-name">${reply.userName} ${rBadgeHTML}</span>
                                 </div>
@@ -793,15 +697,16 @@
                     `;
                 });
 
+                const repliesContainerClass = hasUserReplied ? 'replies-container show' : 'replies-container';
+
                 const isAdmin = comment.role === 'admin';
                 const badgeHTML = isAdmin ? `<span class="admin-badge">Admin</span>` : '';
                 const avatarClass = isAdmin ? `avatar admin-avatar` : `avatar`;
                 const contentClass = isAdmin ? `comment-content admin-comment` : `comment-content`;
 
-                const isOwner = currentUserDisplayName && comment.userName === currentUserDisplayName;
-                const userMainActions = isOwner ? `
+                const userMainActions = isMainOwner ? `
                     <button class="user-action-btn edit" onclick="editUserComment('${comment.id}')">Edit</button>
-                    <button class="user-action-btn delete" onclick="deleteUserComment('${comment.id}')">Delete</button>
+                    <button class="user-action-btn delete" onclick="deleteUserComment('${comment.id}')">Del</button>
                 ` : '';
 
                 const likesCount = comment.likes || 0;
@@ -815,10 +720,30 @@
 
                 const timeString = getTimeString(comment.timestamp);
                 const isPinned = comment.pinned || false;
-                
-                // Show 'Pinned' tag to all users if the message is pinned
                 const pinnedBadgeHTML = isPinned ? `<span class="pinned-badge">📍</span>` : '';
-                const pinBtnText = isPinned ? '📍 Unpin' : '📌 Pin';
+                const pinBtnText = isPinned ? '📍Unpin' : '📌Pin';
+
+                let viewRepliesBtnHTML = '';
+                if(replyCount > 0) {
+                    viewRepliesBtnHTML = `
+                        <div class="view-reply-wrapper">
+                            <button class="view-reply-btn" onclick="toggleReplies('${comment.id}')">View Replies</button>
+                            <span class="reply-count-badge">${replyCount}</span>
+                        </div>
+                    `;
+                }
+
+                let sharedImageHTML = '';
+                if (comment.imageUrl) {
+                    sharedImageHTML = `<img src="${comment.imageUrl}" class="comment-image" onclick="openFullscreen(this.src)" title="Click to view full screen">`;
+                }
+
+                const adminDockHTML = `
+                    <div class="admin-action-dock">
+                        <button class="admin-dock-btn pin" onclick="togglePin('${comment.id}', ${isPinned})">${pinBtnText}</button>
+                        <button class="admin-dock-btn delete" onclick="deleteComment('${comment.id}')">🗑️delete(Admin)</button>
+                    </div>
+                `;
 
                 const commentElement = document.createElement('div');
                 commentElement.className = 'comment-box';
@@ -826,35 +751,38 @@
                     <div class="${avatarClass}">${comment.userName.charAt(0).toUpperCase()}</div>
                     <div class="${contentClass}">
                         
-                        <!-- Pinned And Timing Section with Animation -->
                         <div class="message-top-right">
                             <div class="time-ago-text">${timeString}</div>
-                            <div class="pin-wrapper">
-                                <button class="pin-btn" onclick="togglePin('${comment.id}', ${isPinned})">${pinBtnText}</button>
-                            </div>
                         </div>
 
                         <div class="comment-header">
                             <span class="user-name">${comment.userName} ${badgeHTML} ${pinnedBadgeHTML}</span>
                         </div>
+                        
+                        <!-- Text -->
                         <div class="comment-text">${comment.text}</div>
+                        
+                        <!-- Display Image If Attached -->
+                        ${sharedImageHTML}
                         
                         <div class="comment-actions-container">
                             <div class="left-actions">
                                 <button class="action-btn" onclick="toggleReplyBox('replyBox_${comment.id}')">Reply</button>
-                                <button class="delete-btn admin-delete-btn" style="${adminDelStyle}" onclick="deleteComment('${comment.id}')">Del (Admin)</button>
+                                ${viewRepliesBtnHTML}
                                 ${userMainActions}
                             </div>
                             ${likeHTML}
                         </div>
 
+                        ${adminDockHTML}
+
                         <div class="reply-input-wrapper" id="replyBox_${comment.id}">
-                            <textarea id="replyInput_${comment.id}" placeholder="Type your reply..." style="min-height: 50px; margin-bottom: 5px;"></textarea>
+                            <textarea id="replyInput_${comment.id}" placeholder="Type your reply..." style="min-height: 50px; margin-bottom: 5px; padding: 10px;"></textarea>
                             <button class="submit-btn" style="padding: 6px 15px; font-size: 13px;" onclick="postReply('${comment.id}', 'replyInput_${comment.id}')">Send 📨</button>
                             <div style="clear: both;"></div>
                         </div>
 
-                        <div class="replies-container">
+                        <div class="${repliesContainerClass}" id="repliesBox_${comment.id}">
                             ${repliesHTML}
                         </div>
                     </div>
