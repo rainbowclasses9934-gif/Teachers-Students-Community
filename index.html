@@ -57,7 +57,6 @@
             z-index: 99999;
         }
 
-        /* Update: Added cursor pointer and hover effect for the name */
         .dock-logo { 
             font-size: 14px; 
             font-weight: 700; 
@@ -110,14 +109,6 @@
         .header-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: #111827; }
         .header-subtitle { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
 
-        .avatar {
-            width: 35px; height: 35px; border-radius: 50%; background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255,255,255,0.8); color: #2563eb; display: flex;
-            align-items: center; justify-content: center; font-weight: 600; font-size: 16px;
-            flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .reply-avatar { width: 28px !important; height: 28px !important; font-size: 13px !important; }
-
         .comment-image {
             max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 10px;
             cursor: zoom-in; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -165,7 +156,6 @@
         }
 
         .admin-comment { background: rgba(254, 242, 242, 0.65) !important; }
-        .admin-avatar { background: rgba(239, 68, 68, 0.9) !important; color: white !important; border: none; }
         .admin-badge {
             background: rgba(239, 68, 68, 0.9); color: white; font-size: 10px; padding: 2px 6px;
             border-radius: 4px; margin-left: 6px; display: inline-block;
@@ -187,7 +177,8 @@
         .action-btn { background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
         .action-btn:hover { color: #2563eb; }
         
-        .view-reply-wrapper { position: relative; display: inline-block; }
+        /* Updated margin-right to prevent badge overlapping adjacent edit/delete buttons */
+        .view-reply-wrapper { position: relative; display: inline-block; margin-right: 15px; }
         .view-reply-btn { background: none; border: none; color: #2563eb; font-size: 12px; font-weight: 600; cursor: pointer; transition: color 0.2s; }
         .view-reply-btn:hover { color: #1d4ed8; text-decoration: underline; }
         .reply-count-badge {
@@ -325,7 +316,7 @@
 
         .submit-btn { background: var(--primary-color); color: white; border: none; padding: 8px 20px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; font-weight: 600; }
 
-        /* --- New CSS For User Profile Grid Panel --- */
+        /* --- User Profile Grid Panel --- */
         .profile-modal-box { padding: 20px; text-align: left; background: rgba(255, 255, 255, 0.95); }
         .profile-header-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 15px; margin-bottom: 20px; }
         .profile-name-title { font-size: 16px; font-weight: 700; color: #111827; }
@@ -371,7 +362,7 @@
 
     <div class="portal-container">
         
-        <!-- Filter Banner (Hidden by default) -->
+        <!-- Filter Banner -->
         <div class="back-to-home-banner" id="backToHomeBanner">
             <button class="back-btn-action" onclick="goBackToHome()">⬅ Back to Home Screen</button>
             <div class="filter-status-text">आप सिर्फ अपने मैसेज देख रहे हैं।</div>
@@ -421,7 +412,7 @@
         </div>
     </div>
 
-    <!-- NEW: User Profile 4x4 Grid Modal -->
+    <!-- User Profile 4x4 Grid Modal -->
     <div class="modal-overlay" id="userProfileModal">
         <div class="modal-box profile-modal-box">
             <div class="profile-header-top">
@@ -436,7 +427,7 @@
                     <div class="grid-text">All<br>Message</div>
                 </div>
                 
-                <!-- Slots 2 to 16: Empty placeholders for 4x4 grid -->
+                <!-- Slots 2 to 16: Placeholders -->
                 <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
                 <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
                 <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
@@ -524,8 +515,6 @@
         let modalConfirmCallback = null;
 
         let isPopupActive = false;
-        
-        // NEW: Filter State Variable
         let isViewingMyMessagesOnly = false;
 
         const viewedMessages = new Set();
@@ -729,7 +718,6 @@
         modalCancelBtn.onclick = () => { closeMyModal(); };
         modalOkBtn.onclick = () => { closeMyModal(); if(modalConfirmCallback) modalConfirmCallback(); };
 
-        // --- NEW: User Profile Grid logic ---
         dockLogoText.addEventListener('click', () => {
             const currentName = dockLogoText.innerText;
             if (currentName !== "RAINBOW CLASSES" && currentName.trim() !== "") {
@@ -755,16 +743,15 @@
             closeProfileModal();
             document.getElementById('backToHomeBanner').style.display = 'block';
             document.getElementById('mainHeaderSection').style.display = 'none';
-            renderComments(); // Refresh UI to show only their messages
+            renderComments(); 
         };
 
         window.goBackToHome = function() {
             isViewingMyMessagesOnly = false;
             document.getElementById('backToHomeBanner').style.display = 'none';
             document.getElementById('mainHeaderSection').style.display = 'block';
-            renderComments(); // Refresh UI to show all messages
+            renderComments(); 
         };
-        // ------------------------------------
 
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
@@ -787,7 +774,6 @@
                 }, 200);
             }
             
-            // If they change ID while viewing filtered messages, reset to home
             if(isViewingMyMessagesOnly) {
                 goBackToHome();
             } else {
@@ -1010,7 +996,6 @@
             
             const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())] || (isAdminLoggedIn ? nameInput.value.trim() : null);
 
-            // NEW: Filter logic if "All Messages" is clicked
             if (isViewingMyMessagesOnly && currentUserDisplayName) {
                 mainComments = mainComments.filter(c => c.userName === currentUserDisplayName);
             }
@@ -1044,7 +1029,6 @@
                 commentReplies.forEach(reply => {
                     const isReplyAdmin = reply.role === 'admin';
                     const rBadgeHTML = isReplyAdmin ? `<span class="admin-badge">Admin</span>` : '';
-                    const rAvatarClass = isReplyAdmin ? `avatar admin-avatar reply-avatar` : `avatar reply-avatar`;
                     const rContentClass = isReplyAdmin ? `comment-content admin-comment` : `comment-content`;
 
                     const isReplyOwner = currentUserDisplayName && reply.userName === currentUserDisplayName;
@@ -1059,7 +1043,6 @@
 
                     repliesHTML += `
                         <div class="comment-box">
-                            <div class="${rAvatarClass}">${reply.userName.charAt(0).toUpperCase()}</div>
                             <div class="${rContentClass}" style="position:relative; padding-top:14px;">
                                 ${ownerDeleteHTML}
                                 <div class="comment-header">
@@ -1081,7 +1064,6 @@
 
                 const isAdmin = comment.role === 'admin';
                 const badgeHTML = isAdmin ? `<span class="admin-badge">Admin</span>` : '';
-                const avatarClass = isAdmin ? `avatar admin-avatar` : `avatar`;
                 const contentClass = isAdmin ? `comment-content admin-comment` : `comment-content`;
 
                 const userMainActions = isMainOwner ? `
@@ -1144,7 +1126,6 @@
                 commentElement.className = 'comment-box';
                 commentElement.setAttribute('data-comment-id', comment.id);
                 commentElement.innerHTML = `
-                    <div class="${avatarClass}">${comment.userName.charAt(0).toUpperCase()}</div>
                     <div class="${contentClass}">
                         
                         <div class="message-top-right">
