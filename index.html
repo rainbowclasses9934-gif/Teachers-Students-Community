@@ -57,6 +57,7 @@
             z-index: 99999;
         }
 
+        /* Update: Added cursor pointer and hover effect for the name */
         .dock-logo { 
             font-size: 14px; 
             font-weight: 700; 
@@ -66,6 +67,13 @@
             overflow: hidden; 
             text-overflow: ellipsis; 
             max-width: 130px; 
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .dock-logo:hover {
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .admin-dock-controls { display: flex; align-items: center; gap: 6px; }
@@ -110,14 +118,12 @@
         }
         .reply-avatar { width: 28px !important; height: 28px !important; font-size: 13px !important; }
 
-        /* Image Display inside Comments */
         .comment-image {
             max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 10px;
             cursor: zoom-in; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             object-fit: cover;
         }
 
-        /* Audio Player Styling */
         .audio-player-box {
             display: flex; align-items: center; gap: 10px;
             background: rgba(255, 255, 255, 0.75);
@@ -136,7 +142,6 @@
         .audio-label { font-size: 11px; font-weight: 600; color: #1f2937; }
         .audio-time-status { font-size: 10px; color: var(--text-muted); }
 
-        /* Fullscreen Image Modal */
         .fullscreen-image-modal {
             display: none; position: fixed; z-index: 9999999; top: 0; left: 0;
             width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
@@ -223,16 +228,15 @@
         }
         .reply-input-wrapper .submit-btn { padding: 6px 15px; font-size: 13px; }
 
-        /* Modal Styles */
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(8px); z-index: 999999;
+            background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); z-index: 999999;
             align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
         }
         .modal-overlay.show { display: flex; opacity: 1; }
         .modal-box {
             background: rgba(255, 255, 255, 0.95); border-radius: var(--radius-md); padding: 25px;
-            width: 90%; max-width: 400px; text-align: center;
+            width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
         .modal-title { font-size: 18px; margin-bottom: 10px; }
         .modal-message { font-size: 14px; color: #4b5563; margin-bottom: 20px; }
@@ -278,127 +282,86 @@
             z-index: 99999;
         }
 
-        .upload-section-bottom { 
-            display: flex; 
-            align-items: center; 
-            position: relative; 
-            margin-bottom: 2px;
-        }
+        .upload-section-bottom { display: flex; align-items: center; position: relative; margin-bottom: 2px; }
         
         .image-upload-btn-bottom {
-            background: rgba(255, 255, 255, 0.8); 
-            border: 1px solid var(--border-color);
-            width: 40px; 
-            height: 40px; 
-            border-radius: 50%; 
-            font-size: 18px; 
-            cursor: pointer;
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            flex-shrink: 0;
-            transition: all 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.8); border: 1px solid var(--border-color);
+            width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .image-status-bottom {
-            position: absolute; 
-            top: -12px; 
-            left: 20px; 
-            font-size: 10px; 
-            color: #059669; 
-            font-weight: bold; 
-            background: white; 
-            padding: 2px 5px; 
-            border-radius: 10px; 
-            display: none; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: absolute; top: -12px; left: 20px; font-size: 10px; color: #059669; 
+            font-weight: bold; background: white; padding: 2px 5px; border-radius: 10px; 
+            display: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .input-wrapper-bottom {
-            flex-grow: 1;
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+        .input-wrapper-bottom { flex-grow: 1; position: relative; display: flex; align-items: center; }
 
         #mainCommentInput {
-            width: 100%; 
-            background: rgba(255, 255, 255, 0.8); 
-            border: 1px solid var(--border-color);
-            border-radius: 20px; 
-            padding: 10px 40px 10px 15px; /* Right padding for mic button */
-            font-size: 15px; 
-            outline: none;
-            resize: none; 
-            height: 42px; 
-            max-height: 100px; 
-            line-height: 20px;
-            overflow-y: hidden; 
-            box-sizing: border-box; 
-            font-family: 'Inter', sans-serif;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
-            margin-bottom: 1px;
+            width: 100%; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 10px 40px 10px 15px; font-size: 15px; outline: none;
+            resize: none; height: 42px; max-height: 100px; line-height: 20px;
+            overflow-y: hidden; box-sizing: border-box; font-family: 'Inter', sans-serif;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 1px;
         }
 
         .mic-btn-bottom {
-            position: absolute;
-            right: 8px;
-            bottom: 6px;
-            background: none;
-            border: none;
-            font-size: 18px;
-            cursor: pointer;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.2s;
-            user-select: none;
+            position: absolute; right: 8px; bottom: 6px; background: none; border: none;
+            font-size: 18px; cursor: pointer; width: 30px; height: 30px; display: flex;
+            align-items: center; justify-content: center; border-radius: 50%; transition: all 0.2s; user-select: none;
         }
 
-        .mic-btn-bottom.recording {
-            animation: pulse-red 1.2s infinite;
-            background: rgba(239, 68, 68, 0.15);
-        }
+        .mic-btn-bottom.recording { animation: pulse-red 1.2s infinite; background: rgba(239, 68, 68, 0.15); }
 
-        @keyframes pulse-red {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-            100% { transform: scale(1); }
-        }
+        @keyframes pulse-red { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
         .send-btn-bottom {
-            background: var(--primary-color); 
-            color: white; 
-            border: none;
-            width: 42px; 
-            height: 42px; 
-            border-radius: 50%; 
-            font-size: 20px; 
-            cursor: pointer;
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            flex-shrink: 0;
-            transition: all 0.2s;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
-            margin-bottom: 1px;
+            background: var(--primary-color); color: white; border: none; width: 42px; height: 42px; 
+            border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; 
+            justify-content: center; flex-shrink: 0; transition: all 0.2s; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3); margin-bottom: 1px;
         }
 
-        .submit-btn {
-            background: var(--primary-color); color: white; border: none;
-            padding: 8px 20px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; font-weight: 600;
+        .submit-btn { background: var(--primary-color); color: white; border: none; padding: 8px 20px; border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; font-weight: 600; }
+
+        /* --- New CSS For User Profile Grid Panel --- */
+        .profile-modal-box { padding: 20px; text-align: left; background: rgba(255, 255, 255, 0.95); }
+        .profile-header-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 15px; margin-bottom: 20px; }
+        .profile-name-title { font-size: 16px; font-weight: 700; color: #111827; }
+        .close-profile-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .close-profile-btn:hover { background: #ef4444; color: white; }
+        
+        /* 4x4 Grid System */
+        .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; justify-items: center; }
+        .grid-item { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; cursor: pointer; transition: transform 0.2s; }
+        .grid-item:hover { transform: translateY(-3px); }
+        .grid-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .grid-text { font-size: 11px; font-weight: 600; color: #374151; text-align: center; }
+        
+        /* Specific Button Colors */
+        .bg-all-msg { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); color: white; }
+        .bg-empty { background: rgba(243, 244, 246, 0.8); border: 1px dashed #d1d5db; }
+        
+        /* Back To Home Banner */
+        .back-to-home-banner {
+            display: none; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.3); border-radius: var(--radius-md); 
+            padding: 12px 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.3s ease-in-out;
         }
+        .back-btn-action {
+            background: #2563eb; color: white; border: none; padding: 8px 20px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+        .filter-status-text { font-size: 12px; color: #4b5563; margin-top: 8px; font-weight: 500; }
 
     </style>
 </head>
 <body>
 
     <div class="top-dock">
-        <div class="dock-logo" id="dockLogoText">RAINBOW CLASSES</div>
+        <div class="dock-logo" id="dockLogoText" title="Click to open profile panel">RAINBOW CLASSES</div>
         <div class="admin-dock-controls">
             <input type="text" id="userNameInput" class="user-id-input" placeholder="ID">
             <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="ADMIN 🔐">
@@ -407,7 +370,14 @@
     </div>
 
     <div class="portal-container">
-        <div class="header-section">
+        
+        <!-- Filter Banner (Hidden by default) -->
+        <div class="back-to-home-banner" id="backToHomeBanner">
+            <button class="back-btn-action" onclick="goBackToHome()">⬅ Back to Home Screen</button>
+            <div class="filter-status-text">आप सिर्फ अपने मैसेज देख रहे हैं।</div>
+        </div>
+
+        <div class="header-section" id="mainHeaderSection">
             <h1 class="header-title">Teachers & Students Community</h1>
             <p class="header-subtitle">अभी यह सभी छात्रों के लिए उपलब्ध नहीं है। संतोष सर के द्वारा जिन बच्चो को इसमें जोड़ा जायेगा वे बच्चे यहाँ आपस में संपर्क मे रहेंगे, ये एक-दूसरे के साथ संपर्क मे रहेंगे। पढ़ाई से संबंधित बाते कर सकेंगे।</p>
         </div>
@@ -438,6 +408,7 @@
         <img class="fullscreen-content" id="expandedImg">
     </div>
 
+    <!-- General Message Modal -->
     <div class="modal-overlay" id="customModal">
         <div class="modal-box">
             <h3 class="modal-title" id="modalTitle">संदेश</h3>
@@ -446,6 +417,41 @@
             <div class="modal-actions">
                 <button class="modal-btn btn-cancel" id="modalCancelBtn">Cancel</button>
                 <button class="modal-btn btn-ok" id="modalOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: User Profile 4x4 Grid Modal -->
+    <div class="modal-overlay" id="userProfileModal">
+        <div class="modal-box profile-modal-box">
+            <div class="profile-header-top">
+                <div class="profile-name-title" id="profileModalTitle">Student Name</div>
+                <button class="close-profile-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+            
+            <div class="app-grid">
+                <!-- Slot 1: All Messages Button -->
+                <div class="grid-item" onclick="activateMyMessagesFilter()">
+                    <div class="grid-icon bg-all-msg">📁</div>
+                    <div class="grid-text">All<br>Message</div>
+                </div>
+                
+                <!-- Slots 2 to 16: Empty placeholders for 4x4 grid -->
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
+                <div class="grid-item"><div class="grid-icon bg-empty"></div></div>
             </div>
         </div>
     </div>
@@ -501,11 +507,10 @@
         const imageStatusText = document.getElementById('imageStatusText');
         let selectedBase64Image = null;
 
-        // Audio Recording Variables
         let mediaRecorder = null;
         let audioChunks = [];
         let selectedBase64Audio = null;
-        let audioState = 'idle'; // 'idle' | 'recording' | 'recorded'
+        let audioState = 'idle'; 
 
         let isAdminLoggedIn = false;
         let globalDocs = []; 
@@ -519,8 +524,10 @@
         let modalConfirmCallback = null;
 
         let isPopupActive = false;
+        
+        // NEW: Filter State Variable
+        let isViewingMyMessagesOnly = false;
 
-        // Scroll View Counting Logic
         const viewedMessages = new Set();
         let viewObserver = null;
 
@@ -536,7 +543,6 @@
 
                         elem.dataset.isIntersecting = 'true';
                         
-                        // Timer for 1 second read requirement
                         const timer = setTimeout(async () => {
                             if (elem.dataset.isIntersecting === 'true' && !viewedMessages.has(commentId)) {
                                 viewedMessages.add(commentId);
@@ -566,7 +572,6 @@
             });
         }
 
-        // Auto-expanding text box logic
         mainInput.addEventListener('input', function() {
             this.style.height = '42px';
             const newHeight = this.scrollHeight;
@@ -579,7 +584,6 @@
             }
         });
 
-        // Audio Recording Handler
         micBtn.addEventListener('click', async () => {
             if (audioState === 'idle') {
                 try {
@@ -662,6 +666,7 @@
             if (isPopupActive) {
                 document.getElementById('fullScreenImageModal').classList.remove('show');
                 modal.classList.remove('show');
+                document.getElementById('userProfileModal').classList.remove('show');
                 modalEditInput.style.display = 'none';
                 isPopupActive = false;
             }
@@ -724,7 +729,43 @@
         modalCancelBtn.onclick = () => { closeMyModal(); };
         modalOkBtn.onclick = () => { closeMyModal(); if(modalConfirmCallback) modalConfirmCallback(); };
 
-        // Animate Header Name on ID Input
+        // --- NEW: User Profile Grid logic ---
+        dockLogoText.addEventListener('click', () => {
+            const currentName = dockLogoText.innerText;
+            if (currentName !== "RAINBOW CLASSES" && currentName.trim() !== "") {
+                document.getElementById('profileModalTitle').innerText = currentName;
+                document.getElementById('userProfileModal').classList.add('show');
+                isPopupActive = true;
+                history.pushState({ popup: true }, '');
+            } else {
+                showModal("जानकारी", "कृपया पहले अपना ID डालकर अपना नाम रजिस्टर करें।", "alert");
+            }
+        });
+
+        window.closeProfileModal = function() {
+            document.getElementById('userProfileModal').classList.remove('show');
+            if (isPopupActive) {
+                isPopupActive = false;
+                history.back();
+            }
+        };
+
+        window.activateMyMessagesFilter = function() {
+            isViewingMyMessagesOnly = true;
+            closeProfileModal();
+            document.getElementById('backToHomeBanner').style.display = 'block';
+            document.getElementById('mainHeaderSection').style.display = 'none';
+            renderComments(); // Refresh UI to show only their messages
+        };
+
+        window.goBackToHome = function() {
+            isViewingMyMessagesOnly = false;
+            document.getElementById('backToHomeBanner').style.display = 'none';
+            document.getElementById('mainHeaderSection').style.display = 'block';
+            renderComments(); // Refresh UI to show all messages
+        };
+        // ------------------------------------
+
         nameInput.addEventListener('input', () => {
             const rawId = nameInput.value.trim();
             const normalized = normalizeID(rawId);
@@ -745,7 +786,13 @@
                     dockLogoText.style.transform = 'scale(1)';
                 }, 200);
             }
-            renderComments(); 
+            
+            // If they change ID while viewing filtered messages, reset to home
+            if(isViewingMyMessagesOnly) {
+                goBackToHome();
+            } else {
+                renderComments(); 
+            }
         });
 
         adminPinInput.addEventListener('input', () => {
@@ -848,7 +895,6 @@
                 selectedBase64Image = null;
                 imageStatusText.style.display = 'none';
 
-                // Reset Audio Recording State
                 selectedBase64Audio = null;
                 audioState = 'idle';
                 micBtn.innerText = '🎤';
@@ -961,9 +1007,20 @@
         function renderComments() {
             let mainComments = globalDocs.filter(d => !d.parentId);
             const replies = globalDocs.filter(d => d.parentId);
+            
+            const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())] || (isAdminLoggedIn ? nameInput.value.trim() : null);
+
+            // NEW: Filter logic if "All Messages" is clicked
+            if (isViewingMyMessagesOnly && currentUserDisplayName) {
+                mainComments = mainComments.filter(c => c.userName === currentUserDisplayName);
+            }
 
             if (mainComments.length === 0) {
-                commentsListEl.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-weight: 500;">अभी कोई चर्चा नहीं हुई है। अपना पहला मैसेज भेजें!</p>';
+                if(isViewingMyMessagesOnly) {
+                    commentsListEl.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-weight: 500;">आपने अभी तक कोई मैसेज नहीं भेजा है।</p>';
+                } else {
+                    commentsListEl.innerHTML = '<p style="text-align: center; color: var(--text-muted); font-weight: 500;">अभी कोई चर्चा नहीं हुई है। अपना पहला मैसेज भेजें!</p>';
+                }
                 return;
             }
 
@@ -972,7 +1029,7 @@
             mainComments = [...pinnedComments, ...unpinnedComments];
 
             commentsListEl.innerHTML = '';
-            const currentUserDisplayName = studentData[normalizeID(nameInput.value.trim())];
+            
             const adminDelStyle = isAdminLoggedIn ? 'display: inline-block;' : 'display: none;';
 
             mainComments.forEach(comment => {
@@ -1129,7 +1186,6 @@
                 commentsListEl.appendChild(commentElement);
             });
 
-            // Initialize intersection observer for scroll-based view tracking
             setupViewObserver();
         }
     </script>
