@@ -102,10 +102,11 @@
         }
         .delete-all-clear-btn.show { width: 60px; padding: 5px 10px; opacity: 1; }
 
+        /* --- UPDATED PORTAL CONTAINER (Background Removed & Expanded) --- */
         .portal-container {
-            max-width: 800px; margin: 70px auto 90px auto; background: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: var(--radius-md); padding: 30px 20px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            max-width: 900px; /* Expanded Width */
+            margin: 70px auto 90px auto; 
+            padding: 10px; /* Reduced padding to let cards expand */
             transition: background 0.3s;
         }
 
@@ -153,6 +154,18 @@
         .comments-list { display: flex; flex-direction: column; gap: 20px; clear: both; }
         .comment-box { display: flex; gap: 10px; width: 100%; }
 
+        /* --- NEW AVATAR BOX CSS --- */
+        .avatar-box {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-top: 2px;
+            color: #1f2937;
+        }
+
         .date-divider {
             text-align: center;
             margin: 15px 0 5px 0;
@@ -176,6 +189,7 @@
             background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(10px);
             padding: 12px 15px; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.8);
             flex-grow: 1; position: relative; width: 100%; transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); /* Added subtle shadow for individual cards */
         }
 
         .admin-comment { background: rgba(254, 242, 242, 0.85) !important; }
@@ -391,7 +405,7 @@
             background: linear-gradient(135deg, #1e1e2f 0%, #121212 100%);
             color: #e5e7eb;
         }
-        body.dark-mode .top-dock, body.dark-mode .bottom-dock, body.dark-mode .portal-container {
+        body.dark-mode .top-dock, body.dark-mode .bottom-dock {
             background: rgba(30, 30, 40, 0.85); border-color: rgba(255, 255, 255, 0.1);
         }
         body.dark-mode .dock-logo, body.dark-mode .header-title { color: #f3f4f6; }
@@ -400,6 +414,9 @@
         body.dark-mode .admin-comment { background: rgba(127, 29, 29, 0.3) !important; border-color: rgba(239, 68, 68, 0.2); }
         body.dark-mode .comment-text { color: #d1d5db; }
         body.dark-mode .user-name { color: #f3f4f6; }
+        
+        body.dark-mode .avatar-box { background: rgba(45, 45, 55, 0.8); border-color: rgba(255, 255, 255, 0.15); color: #f3f4f6; }
+
         body.dark-mode .date-divider span { background: rgba(40, 40, 50, 0.8); color: #d1d5db; border-color: rgba(255,255,255,0.1); }
         body.dark-mode .time-ago-text, body.dark-mode .view-count-text, body.dark-mode .reply-time-text { color: #9ca3af; }
         body.dark-mode .time-ago-text { background: rgba(0, 0, 0, 0.3); }
@@ -1291,10 +1308,24 @@
                     lastDateHeader = currentHeader;
                 }
 
+                // --- EMOJI AVATAR LOGIC EXTRACTOR ---
+                let avatarEmoji = '👤';
+                if (comment.userName) {
+                    const firstPart = comment.userName.trim().split(' ')[0];
+                    if (firstPart && !/[a-zA-Z0-9]/.test(firstPart)) {
+                        avatarEmoji = firstPart;
+                    } else {
+                        avatarEmoji = firstPart.charAt(0).toUpperCase();
+                    }
+                }
+
                 const commentElement = document.createElement('div');
                 commentElement.className = 'comment-box';
                 commentElement.setAttribute('data-comment-id', comment.id);
+                
+                // ADDED <div class="avatar-box">...</div> HERE
                 commentElement.innerHTML = `
+                    <div class="avatar-box">${avatarEmoji}</div>
                     <div class="${contentClass}">
                         
                         <div class="message-top-right">
